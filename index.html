@@ -46,6 +46,10 @@
     .searchbar{display:grid;grid-template-columns:minmax(180px,1fr) repeat(3,minmax(130px,.3fr));gap:8px;margin-bottom:12px}.empty-state{padding:28px 16px;text-align:center;color:var(--muted);line-height:1.7}.empty-state strong{display:block;color:#344054;margin-bottom:4px}
     .quiz-card,.quiz-deck{max-width:720px;margin:0 auto}.quiz-card{padding:18px;text-align:center;overflow-wrap:anywhere}.quiz-word{font-size:clamp(24px,3rem,36px);font-weight:900;line-height:1.3;margin:4px 0 12px}.quiz-actions{justify-content:center}.quiz-back{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}.quiz-visual{display:block;width:min(100%,210px);max-height:210px;object-fit:contain;margin:0 auto;border-radius:8px;background:#f4f6fb}.quiz-illustration{aspect-ratio:1;background-image:url(assets/vocab-study-scenes.jpg);background-size:300% 200%;background-repeat:no-repeat}.quiz-example{font-size:17px;line-height:1.5;margin:9px 0;white-space:pre-wrap}.quiz-card .review-actions{gap:5px}.quiz-card .review-actions button{padding:5px 2px;font-size:13px;min-height:46px;border-radius:8px}.quiz-card .review-actions small{display:block;font-weight:650}.quiz-deck{margin-top:12px}.quiz-deck summary,.quiz-ai summary{cursor:pointer;font-weight:850;padding:8px 0}.quiz-deck-items{max-height:320px;overflow:auto;display:grid;gap:5px}.quiz-deck-items strong,.quiz-deck-items span{overflow-wrap:anywhere}.quiz-edit-dialog{width:min(530px,calc(100% - 24px));max-height:calc(100dvh - 24px);border:1px solid var(--line);border-radius:8px;padding:16px;color:var(--text);overflow:auto}.quiz-edit-dialog::backdrop{background:rgba(17,24,39,.38)}.quiz-edit-dialog h2{font-size:18px;margin:0}.quiz-edit-dialog textarea{min-height:68px}.quiz-edit-dialog input[type=file]{max-width:100%;min-width:0}.quiz-ai{border-top:1px solid var(--line)}.quiz-ai .hint{margin:0}.feedback{min-height:24px;font-weight:850;line-height:1.5;margin-top:10px}
     @media(max-width:560px){.quiz-card{padding:14px}.quiz-word{font-size:28px}.quiz-visual{width:min(100%,165px);max-height:165px}.quiz-example{font-size:16px}.quiz-card .review-actions{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    .quiz-illustration.recall-a{background-image:url(assets/imagery-recall-a.jpg)}.quiz-illustration.recall-b{background-image:url(assets/imagery-recall-b.jpg)}
+    .quiz-word.recall{font-size:25px;white-space:pre-wrap;margin:14px 0}.quiz-dialogue{max-width:520px;margin:0 auto;text-align:left}.quiz-dialogue strong{font-weight:900;color:var(--primary2)}
+    .quiz-card .review-actions.recall{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}.quiz-card .review-actions.recall [data-quiz-grade=good]{color:var(--good);background:var(--goodbg)}.quiz-card .review-actions.recall [data-quiz-grade=again]{color:var(--bad);background:var(--badbg)}
+    @media(max-width:560px){.quiz-word.recall{font-size:21px}.quiz-card .review-actions.recall button{font-size:12px}.quiz-card .quiz-dialogue .quiz-example{margin:6px 0}}
     .note-card{border:1px solid var(--line);border-radius:13px;padding:13px;background:#fff}.note-card h3{margin:0 0 7px;font-size:16px}.note-card p{white-space:pre-wrap;margin:0;color:#475467;line-height:1.65}.note-links{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}.note-actions{display:flex;gap:6px;justify-content:flex-end;margin-top:8px}.note-actions button{min-height:34px;padding:6px 9px;font-size:12px}
     .podcast-start{display:grid;grid-template-columns:auto minmax(280px,1fr);gap:12px;align-items:start;margin-bottom:14px;padding:13px;border:1px solid var(--line);border-radius:14px;background:#fbfcff;min-width:0;max-width:100%}.podcast-start .field{max-width:720px;min-width:0}.podcast-new-card{display:grid;align-content:center;gap:3px;min-width:170px}.podcast-new-card span{font-size:11px;color:var(--muted)}.podcast-picker{display:grid;gap:6px;max-height:240px;overflow:auto;padding:2px}.podcast-option{display:grid;grid-template-columns:18px minmax(0,1fr);gap:9px;align-items:center;width:100%;min-height:48px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text);text-align:left;cursor:pointer}.podcast-option:hover{border-color:#9eb2f7;background:#f8faff}.podcast-option.active{border-color:#6f8cff;background:#eef3ff;box-shadow:0 0 0 2px rgba(49,94,251,.08)}.podcast-option-bullet{width:11px;height:11px;border:2px solid #98a2b3;border-radius:50%;background:#fff}.podcast-option.active .podcast-option-bullet{border:3px solid var(--primary)}.podcast-option-copy{display:grid;gap:2px;min-width:0}.podcast-option-copy strong{font-size:13px;line-height:1.4;overflow-wrap:anywhere}.podcast-option-copy small{font-size:11px;color:var(--muted)}
     .podcast-setup{border:1px solid var(--line);border-radius:14px;background:#fbfcff;overflow:hidden}.podcast-setup>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px;padding:12px 14px;cursor:pointer;background:#fbfcff;user-select:none}.podcast-setup>summary::-webkit-details-marker{display:none}.podcast-setup>summary:hover{background:#f6f8fc}.podcast-setup[open]>summary{border-bottom:1px solid var(--line);background:#fff}.podcast-setup-copy{display:grid;gap:3px;min-width:0}.podcast-setup-copy strong{font-size:16px;color:var(--text);line-height:1.45}.podcast-setup-copy>span{font-size:12px;color:var(--muted);line-height:1.45}.podcast-setup-toggle{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;min-width:68px;justify-content:flex-end;color:var(--primary2);font-size:12px;font-weight:900}.podcast-setup-toggle::before{content:"開く"}.podcast-setup-toggle::after{content:"⌄";display:inline-block;font-size:17px;line-height:1;transition:transform .18s ease}.podcast-setup[open] .podcast-setup-toggle::before{content:"閉じる"}.podcast-setup[open] .podcast-setup-toggle::after{transform:rotate(180deg)}.podcast-setup-body{padding:14px}.podcast-toolbar{display:grid;grid-template-columns:minmax(220px,1.2fr) minmax(220px,1fr);gap:9px;align-items:end}.podcast-import{margin-top:12px;padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--panel2)}.podcast-import textarea{min-height:120px}.podcast-workspace{margin-top:14px;min-width:0;max-width:100%}.podcast-pane{min-width:0;max-width:100%;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}.transcript-pane{width:min(900px,100%);margin:0 auto}.podcast-pane-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 13px;border-bottom:1px solid var(--line);background:#fbfcff;min-width:0}.podcast-pane-head h3{margin:0;font-size:15px;min-width:0;overflow-wrap:anywhere}.podcast-pane-head span{font-size:12px;color:var(--muted);flex:0 0 auto}.podcast-pane-heading{display:flex;align-items:center;gap:9px;min-width:0;max-width:100%}.podcast-pane-tools{padding:10px 12px;border-bottom:1px solid var(--line)}.transcript-list,.podcast-memo-list{display:grid;gap:8px;padding:10px;scrollbar-gutter:stable;min-width:0}.transcript-list{max-height:none;overflow:visible}.podcast-memo-list{padding:12px}.transcript-sentence{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:9px;align-items:start;width:100%;max-width:100%;min-width:0;padding:10px;border:1px solid var(--line);border-radius:11px;background:#fff}.transcript-sentence.memoed{border-color:#b9c9ff;background:#f8faff;cursor:pointer}.transcript-sentence.memoed:hover{border-color:#6f8cff;background:#f1f5ff}.transcript-number{width:30px;height:30px;border-radius:9px;background:#f0f3f8;color:#667085;display:grid;place-items:center;font-size:11px;font-weight:900}.transcript-text{line-height:1.65;color:#344054;overflow-wrap:anywhere;word-break:normal;min-width:0;max-width:100%}.transcript-en{color:#000;font-weight:800;line-height:1.7;max-width:100%;overflow-wrap:anywhere}.transcript-translation{margin-top:5px;max-width:100%}.transcript-translation summary{width:max-content;max-width:100%;cursor:pointer;color:var(--primary2);font-size:12px;font-weight:850;list-style:none;padding:3px 0}.transcript-translation summary::-webkit-details-marker{display:none}.transcript-translation summary::before{content:"＋";display:inline-block;width:17px}.transcript-translation[open] summary::before{content:"−"}.translation-hide{display:none}.transcript-translation[open] .translation-show{display:none}.transcript-translation[open] .translation-hide{display:inline}.transcript-ja{color:#344054;line-height:1.7;margin-top:4px;padding:7px 9px;border-left:3px solid #b9c9ff;background:#f4f7ff;border-radius:0 7px 7px 0;white-space:pre-wrap;overflow-wrap:anywhere}.transcript-ja:empty{display:none}.transcript-add{min-height:34px;padding:6px 9px;font-size:12px}.memo-scrim{position:fixed;inset:0;z-index:69;background:rgba(17,24,39,.32);opacity:0;pointer-events:none;transition:opacity .2s}.podcast-memo-drawer{position:fixed;inset:0 0 0 auto;width:min(440px,100vw);z-index:70;border:0;border-left:1px solid var(--line);border-radius:0;box-shadow:-18px 0 44px rgba(20,31,54,.16);transform:translateX(102%);transition:transform .22s ease;overflow-y:auto;overscroll-behavior:contain}.podcast-memo-open .memo-scrim{opacity:1;pointer-events:auto}.podcast-memo-open .podcast-memo-drawer{transform:none}.memo-drawer-head{position:sticky;top:0;z-index:2}.memo-drawer-close{width:38px;height:38px;padding:0;font-size:20px}.podcast-memo-form{padding:12px;border-bottom:1px solid var(--line);background:#fff}.selected-phrase-box{min-height:76px;background:#fbfcff}.podcast-memo-form #podcastMemoBody{min-height:180px;overflow-y:hidden}.podcast-memo-card{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}.podcast-memo-card.focused{border-color:#6f8cff;box-shadow:0 0 0 3px rgba(49,94,251,.1)}.podcast-memo-card .memo-index{font-size:11px;color:var(--muted);font-weight:900}.podcast-memo-card .memo-phrase{font-size:16px;font-weight:900;line-height:1.6;margin-top:5px;color:#000}.podcast-memo-card .memo-translation{font-size:14px;line-height:1.7;margin-top:5px;color:#475467;white-space:pre-wrap}.podcast-memo-card .memo-body{white-space:pre-wrap;line-height:1.65;color:#475467;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}.podcast-memo-card .note-actions{margin-top:9px}.file-note{font-size:11px;color:var(--muted);line-height:1.5}.legacy-notes{margin-top:14px}.legacy-notes summary{cursor:pointer;font-weight:850;padding:12px 2px}.transcript-empty{padding:28px 14px;text-align:center;color:var(--muted);line-height:1.7;overflow-wrap:anywhere}
@@ -130,14 +134,15 @@
       </section>
 
       <section id="quiz" class="page">
-        <div class="page-head"><h1>単語クイズ</h1><div class="page-actions"><select id="quizTagFilter" class="input-small" aria-label="クイズのタグ"></select><button id="quizAddButton" class="primary" type="button">＋ カード追加</button></div></div>
+        <div class="page-head"><h1>単語クイズ</h1><div class="page-actions"><select id="quizMode" class="input-small" aria-label="クイズの種類"><option value="recall">イメージ想起</option><option value="vocab">単語カード</option></select><select id="quizTagFilter" class="input-small" aria-label="クイズのタグ"></select><button id="quizAddButton" class="primary" type="button">＋ カード追加</button></div></div>
         <div class="panel quiz-card"><div class="review-meta"><span id="quizStatus" class="pill" role="status"></span></div><div id="quizReview"></div></div>
         <details id="quizDeck" class="quiz-deck"><summary>カード一覧</summary><div id="quizDeckItems" class="quiz-deck-items"></div></details>
         <dialog id="quizEditor" class="quiz-edit-dialog" aria-labelledby="quizEditorTitle">
           <form id="quizEditorForm" class="form-grid">
             <div class="section-title"><h2 id="quizEditorTitle">クイズカード追加</h2><button id="quizEditorClose" class="ghost" type="button" title="閉じる" aria-label="閉じる">×</button></div>
-            <div class="field"><label for="quizWord">覚えたい英単語・フレーズ</label><input id="quizWord" required maxlength="150" lang="en"></div>
-            <div class="field"><label for="quizExample">英語の例文</label><textarea id="quizExample" required maxlength="600" lang="en"></textarea></div>
+            <div id="quizPromptField" class="field" hidden><label for="quizPrompt">出題する日本語</label><textarea id="quizPrompt" maxlength="500"></textarea></div>
+            <div class="field"><label for="quizWord">覚えたい英単語・フレーズ</label><input id="quizWord" required maxlength="150" lang="en"><span id="quizFocusHint" class="hint" hidden>複数の表現は | で区切ります。</span></div>
+            <div class="field"><label id="quizExampleLabel" for="quizExample">英語の例文</label><textarea id="quizExample" required maxlength="600" lang="en"></textarea></div>
             <div class="field"><label for="quizImageFile">イメージ画像</label><input id="quizImageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><span id="quizImageHint" class="hint">添付画像はこの端末に保存されます。</span></div>
             <div class="field"><label for="quizImageUrl">または画像のHTTPS URL</label><input id="quizImageUrl" type="url" maxlength="2048"></div>
             <div class="field"><label for="quizTags">タグ（任意）</label><input id="quizTags" placeholder="カンマ区切り" maxlength="150"></div>
@@ -256,6 +261,7 @@
   <script src="assets/idiom-dialogues.js?v=source-expanded"></script>
   <script src="assets/idiom-practice.js"></script>
   <script src="assets/situational-dialogues.js"></script>
+  <script src="assets/imagery-recall-cards.js"></script>
   <script>
   (()=>{
     'use strict';
@@ -270,6 +276,7 @@
     const SPEAKING_REPEAT_STORAGE_KEY='english_speaking_repeat';
     const KEEP_AWAKE_STORAGE_KEY='english_keep_awake';
     const DAILY_LIMIT_STORAGE_KEY='english_review_daily_limit_v2';
+    const QUIZ_MODE_STORAGE_KEY='english_quiz_mode_v1';
     const ACTIVE_PODCAST_STORAGE_KEY='english_active_podcast_v1';
     const DRAWER_COLLAPSED_STORAGE_KEY='english_drawer_collapsed_v1';
     const SYNC_INTERVAL_MS=10000;
@@ -296,6 +303,8 @@
       {id:'builtin-quiz-5',kind:'quiz',prompt:'マーケティング戦略',answer:'marketing strategy',tags:['仕事'],position:5,example:'Our new marketing strategy focuses on reaching students through social media.',illustration:[50,100,'チームが広告を誰にどの方法で届けるか話し合う']}
     ];
     const QUIZ_GRADES=[['again','忘れた'],['hard','難しい'],['good','覚えた'],['easy','簡単']];
+    const RECALL_GRADES=[['good','思い出せた'],['hard','少し迷った'],['again','思い出せなかった']];
+    const RECALL_QUIZZES=typeof IMAGERY_RECALL_CARDS==='undefined'?[]:IMAGERY_RECALL_CARDS;
     const PODCAST_MEMO_TEMPLATE_VERSION='podcast-word-chunks-v2';
     const A2_LESSON=typeof A2_LISTENING_LESSON==='undefined'?null:A2_LISTENING_LESSON;
     const B1_CAFE_LESSON=typeof B1_CAFE_LISTENING_LESSON==='undefined'?null:B1_CAFE_LISTENING_LESSON;
@@ -1820,7 +1829,7 @@ london|ロンドン（地名）
     let customItems=[],sentencePairs=[],quizItems=[],userTags=[];
     let isSyncing=false,syncTimer=null,toastTimer=null,wakeLock=null;
     let speakingQueue=[],speakingIndex=0,isPlaying=false,playRun=0;
-    let quizCurrentId='',quizRevealed=false,quizScope='',quizViewKey='',quizDeckKey='',quizRetryTimer=null,quizEditingId='',quizSaving=false;
+    let quizCurrentId='',quizRevealed=false,quizScope='',quizViewKey='',quizDeckKey='',quizRetryTimer=null,quizEditingId='',quizEditingMode='vocab',quizSaving=false;
     let reviewQueue=[],reviewIndex=0;
     let activePodcastId='',selectedPodcastMemoId='';
     const openTranscriptTranslations=new Map();
@@ -2077,7 +2086,7 @@ london|ロンドン（地名）
     function setSyncStatus(msg,warn=false){const el=$('syncStatus');el.textContent=msg;el.className='pill'+(warn?' bad':'')}
 
     function rebuildLearningData(){
-      const sentenceMap=new Map(INITIAL_SENTENCES.map(x=>[x.id,{...x}]));const quizMap=new Map(INITIAL_QUIZZES.map(x=>[x.id,{...x}]));
+      const sentenceMap=new Map(INITIAL_SENTENCES.map(x=>[x.id,{...x}]));const quizMap=new Map([...INITIAL_QUIZZES,...RECALL_QUIZZES].map(x=>[x.id,{...x}]));
       customItems.filter(x=>!x.deleted_at&&!isMetaItem(x)).sort((a,b)=>a.position-b.position).forEach(item=>{
         if(item.kind==='sentence'&&item.ja&&item.en)sentenceMap.set(item.id,{...(sentenceMap.get(item.id)||{}),...item});
         if(item.kind==='quiz'&&item.answer)quizMap.set(item.id,{...quizMap.get(item.id),...item});
@@ -2133,13 +2142,34 @@ london|ロンドン（地名）
     function renderStats(){const active=sentencePairs.filter(x=>!x.excluded&&!x.mastered);$('dueCount').textContent=active.filter(isDue).length;$('weakCount').textContent=active.filter(x=>readSrs(x.id).retention<70).length;$('stableCount').textContent=active.filter(x=>readSrs(x.id).retention>=85).length;$('totalCount').textContent=active.length;const upcoming=active.filter(x=>!isDue(x)).sort((a,b)=>readSrs(a.id).due.localeCompare(readSrs(b.id).due)).slice(0,5);$('upcomingList').innerHTML=upcoming.length?upcoming.map(x=>{const s=readSrs(x.id);return `<div class="mini-item"><strong>${escapeHtml(x.en)}</strong><span>${formatDate(s.due)}（${formatRelativeDue(s.due)}）・定着率 ${s.retention}%</span></div>`}).join(''):'<div class="empty-state">予定されている復習はありません。</div>'}
     function renderHomeReview(){const item=reviewQueue[reviewIndex];if(!item){$('reviewContent').innerHTML='<div class="empty-state"><strong>今日の復習は完了です</strong>新しいフレーズを追加するか、「1秒スピーキング」で自由練習できます。</div>';return}const s=readSrs(item.id);$('reviewContent').innerHTML=`<div class="review-meta"><span class="pill">${escapeHtml(getMaterial(item))}</span><span class="pill">${escapeHtml(getTheme(item))}</span><span class="pill warn">${formatRelativeDue(s.due)}</span></div><p class="review-ja">${escapeHtml(item.ja)}</p>${imageSlot(item.id)}<button id="revealAnswerButton" class="primary">英語を表示</button><div id="reviewAnswer" class="review-answer" hidden><p class="review-en">${escapeHtml(item.en)}</p><div class="retention" style="max-width:360px;margin:12px auto 0"><div class="progress-track"><div class="progress-fill" style="width:${s.retention}%"></div></div><b>${s.retention}%</b></div><div class="review-actions"><button data-review-grade="again">忘れた<br><small>1日〜</small></button><button data-review-grade="hard">あやしい<br><small>短め</small></button><button data-review-grade="good">言えた<br><small>延長</small></button><button data-review-grade="easy">余裕<br><small>大きく延長</small></button></div></div>`;hydratePhraseImages($('reviewContent'));$('revealAnswerButton').addEventListener('click',()=>{$('reviewAnswer').hidden=false;$('revealAnswerButton').hidden=true});document.querySelectorAll('[data-review-grade]').forEach(b=>b.addEventListener('click',()=>{gradePhrase(item.id,b.dataset.reviewGrade);buildReviewQueue(false);renderHomeReview()}))}
 
-    function getVisibleQuizItems(){const tag=$('quizTagFilter').value;return quizItems.filter(x=>!tag||regularTags(x).includes(tag))}
+    function getVisibleQuizItems(){
+      const tag=$('quizTagFilter').value,mode=$('quizMode').value;
+      return quizItems.filter(item=>(!tag||regularTags(item).includes(tag))&&quizCardContent(item).mode===mode);
+    }
     function safeQuizImageUrl(value){
       try{const url=new URL(clean(value));return url.protocol==='https:'&&!url.username&&!url.password?url.href:''}catch{return ''}
     }
     function quizCardContent(item){
       let data={};try{data=JSON.parse(item.en||'{}')||{}}catch{}
-      return {example:typeof data.example==='string'&&clean(data.example)||item.example||'',imageUrl:safeQuizImageUrl(data.imageUrl),imageId:typeof data.imageId==='string'?data.imageId:'',illustration:item.illustration};
+      const mode=data.mode==='recall'||item.mode==='recall'?'recall':'vocab';
+      const focus=Array.isArray(data.focus)?data.focus.filter(term=>typeof term==='string'&&clean(term)):item.focus||[];
+      return {mode,focus,example:typeof data.example==='string'&&clean(data.example)||item.example||'',imageUrl:safeQuizImageUrl(data.imageUrl),imageId:typeof data.imageId==='string'?data.imageId:'',illustration:item.illustration};
+    }
+    function quizHighlightPattern(focus){
+      const terms=uniq(focus.map(term=>clean(term).replace(/[.!?]+$/,''))).sort((a,b)=>b.length-a.length);
+      if(!terms.length)return null;
+      const escaped=terms.map(term=>term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/['’]/g,"['’]"));
+      return new RegExp('(^|[^A-Za-z0-9])('+escaped.join('|')+')(?![A-Za-z0-9])','gi');
+    }
+    function quizHighlightText(text,pattern){
+      if(!pattern)return escapeHtml(text);
+      let next=0,html='';
+      for(const match of text.matchAll(pattern)){
+        const start=match.index+match[1].length;
+        html+=escapeHtml(text.slice(next,start))+`<strong>${escapeHtml(match[2])}</strong>`;
+        next=start+match[2].length;
+      }
+      return html+escapeHtml(text.slice(next));
     }
     function quizDueLabel(state){
       if((state.retryAt||0)>Date.now())return `${Math.ceil((state.retryAt-Date.now())/60000)}分後`;
@@ -2151,12 +2181,13 @@ london|ロンドン（地名）
     }
     function renderQuizDeck(items,states){
       if(!$('quizDeck').open)return;
-      const key=JSON.stringify(items.map(item=>[item.id,item.answer,states.get(item.id).retention,states.get(item.id).reviews,quizDueLabel(states.get(item.id))]));
+      const recall=$('quizMode').value==='recall';
+      const key=JSON.stringify(items.map(item=>[item.id,recall?item.prompt:item.answer,states.get(item.id).retention,states.get(item.id).reviews,quizDueLabel(states.get(item.id))]));
       if(key===quizDeckKey)return;
       quizDeckKey=key;
       $('quizDeckItems').innerHTML=items.length?items.map(item=>{
         const state=states.get(item.id),label=state.reviews?`定着度 ${state.retention}% ・ 次回 ${quizDueLabel(state)}`:'未学習';
-        return `<div class="manager-row"><div><strong lang="en">${escapeHtml(item.answer)}</strong><span>${escapeHtml(label)}</span></div><div class="manager-actions"><button class="ghost" data-quiz-edit="${escapeHtml(item.id)}" type="button">編集</button></div></div>`;
+        return `<div class="manager-row"><div><strong lang="${recall?'ja':'en'}">${escapeHtml(recall?item.prompt:item.answer)}</strong><span>${escapeHtml(label)}</span></div><div class="manager-actions"><button class="ghost" data-quiz-edit="${escapeHtml(item.id)}" type="button">編集</button></div></div>`;
       }).join(''):'<p class="hint">カードがありません。</p>';
     }
     async function renderQuizVisual(item,card,slot){
@@ -2170,8 +2201,9 @@ london|ロンドン（地名）
         img.addEventListener('error',()=>{slot.textContent='画像を読み込めません。';slot.classList.add('hint')},{once:true});
         slot.replaceChildren(img);img.src=src;
       }else if(card.illustration){
-        const [x,y,alt]=card.illustration;
-        slot.innerHTML=`<div class="quiz-visual quiz-illustration" role="img" aria-label="${escapeHtml(alt)}" style="background-position:${x}% ${y}%"></div>`;
+        const [x,y,alt,sheet]=card.illustration;
+        const imageClass=sheet==='recall-a'||sheet==='recall-b'?' '+sheet:'';
+        slot.innerHTML=`<div class="quiz-visual quiz-illustration${imageClass}" role="img" aria-label="${escapeHtml(alt)}" style="background-position:${x}% ${y}%"></div>`;
       }else{
         slot.textContent='画像が未登録です。';
         slot.classList.add('hint');
@@ -2190,7 +2222,10 @@ london|ロンドン（地名）
         const left=states.get(a.id),right=states.get(b.id);
         return (left.due||'').localeCompare(right.due||'')||left.retention-right.retention||a.position-b.position;
       });
-      const item=due.find(card=>card.id===quizCurrentId)||due[0];
+      const recall=$('quizMode').value==='recall';
+      const weak=recall?due.filter(item=>{const state=states.get(item.id);return state.reviews&&state.retention<75}):[];
+      const pool=weak.length?weak:due;
+      const item=due.find(card=>card.id===quizCurrentId)||(recall?pool[Math.floor(Math.random()*pool.length)]:due[0]);
       if(quizCurrentId!==(item?.id||'')){quizCurrentId=item?.id||'';quizRevealed=false}
       const statusText=`復習 ${due.length}問 / 全${items.length}枚`;
       if($('quizStatus').textContent!==statusText)$('quizStatus').textContent=statusText;
@@ -2205,9 +2240,20 @@ london|ロンドン（地名）
         return;
       }
       const state=states.get(item.id),card=quizCardContent(item);
-      const key=JSON.stringify([item.id,item.answer,item.updated_at,quizRevealed,state,card]);
+      const key=JSON.stringify([item.id,item.prompt,item.answer,item.updated_at,quizRevealed,state,card]);
       if(key===quizViewKey)return;
       quizViewKey=key;
+      if(recall){
+        if(quizRevealed){
+          const pattern=quizHighlightPattern(card.focus);
+          const dialogue=card.example.split('\n').map(line=>`<p class="quiz-example">${quizHighlightText(line,pattern)}</p>`).join('');
+          view.innerHTML=`<div class="quiz-back"><div id="quizVisualSlot"></div><div id="quizExampleText" class="quiz-dialogue" tabindex="-1" lang="en">${dialogue}</div><div class="review-actions recall" role="group" aria-label="思い出せた度合い">${RECALL_GRADES.map(([grade,label])=>`<button type="button" data-quiz-grade="${grade}">${label}</button>`).join('')}</div></div>`;
+          renderQuizVisual(item,card,$('quizVisualSlot'));
+        }else{
+          view.innerHTML=`<p id="quizQuestion" class="quiz-word recall" tabindex="-1" lang="ja">${escapeHtml(item.prompt)}</p><button id="quizReveal" class="primary" type="button">解答を見る</button>`;
+        }
+        return;
+      }
       const back=quizRevealed?`<div class="quiz-back"><div id="quizVisualSlot"></div><p id="quizExampleText" class="quiz-example" tabindex="-1" lang="${card.example?'en':'ja'}">${escapeHtml(card.example||'例文が未登録です。')}</p><div class="row quiz-actions">${card.example?'<button id="quizSpeakExample" class="ghost" type="button">例文を読む</button>':''}<button class="ghost" type="button" data-quiz-edit="${escapeHtml(item.id)}">編集</button></div><div class="review-actions" role="group" aria-label="定着度を記録">${QUIZ_GRADES.map(([grade,label])=>`<button type="button" data-quiz-grade="${grade}">${label}<small>${grade==='again'?'1分後':`${calculateQuizSrs(state,grade).interval}日後`}</small></button>`).join('')}</div></div>`:'';
       view.innerHTML=`<p id="quizQuestion" class="quiz-word" tabindex="-1" lang="en">${escapeHtml(item.answer)}</p><div class="row quiz-actions"><button id="quizSpeakButton" class="ghost" type="button">英語を読む</button>${quizRevealed?'':'<button id="quizReveal" class="primary" type="button">答えを見る</button>'}</div>${back}`;
       if(quizRevealed)renderQuizVisual(item,card,$('quizVisualSlot'));
@@ -2216,7 +2262,14 @@ london|ロンドン（地名）
       $('quizEditorForm').reset();
       quizEditingId=item?.id||'';
       const card=item?quizCardContent(item):{};
+      quizEditingMode=item?card.mode:$('quizMode').value;
+      const recall=quizEditingMode==='recall';
       $('quizEditorTitle').textContent=item?'クイズカード編集':'クイズカード追加';
+      $('quizPromptField').hidden=!recall;$('quizPrompt').required=recall;
+      $('quizPrompt').value=recall?item?.prompt||'':'';
+      $('quizFocusHint').hidden=!recall;
+      $('quizExampleLabel').textContent=recall?'英語の会話全文':'英語の例文';
+      $('quizExample').maxLength=recall?1800:600;
       $('quizWord').value=item?.answer||'';
       $('quizExample').value=card.example||'';
       $('quizImageUrl').value=card.imageUrl||'';
@@ -2224,11 +2277,15 @@ london|ロンドン（地名）
       $('quizAiPanel').open=false;$('quizAiRequest').hidden=true;$('quizEditorStatus').textContent='';
       $('quizImageHint').textContent=item?'差し替えるときだけ画像を選択してください。添付はこの端末に保存されます。':'添付画像はこの端末に保存されます。';
       $('quizEditor').showModal();
-      $('quizWord').focus();
+      $(recall?'quizPrompt':'quizWord').focus();
     }
     async function copyQuizAiRequest(){
       const word=clean($('quizWord').value)||'【覚えたい単語・フレーズをここに入力】';
-      const request=`英語学習カードを1枚作ってください。覚えたい表現：${word}\n自然な短い英語の例文を1つ書き、場面が伝わる文字なしの画像を1枚、可能なら別添で生成してください。JSONは {"word":"英語の表現","example":"英語の例文","imageUrl":""} の形式で返してください。公開できる実在のHTTPS画像URLがある場合だけ imageUrl に入れ、それ以外は空にしてください。架空のURLやプレースホルダーは不要です。`;
+      const recall=quizEditingMode==='recall';
+      const prompt=clean($('quizPrompt').value);
+      const shape=recall?'{"word":"会話に出てくる英語表現","prompt":"出題用の日本語訳","example":"A: 英語のセリフ\\nB: 英語のセリフ","imageUrl":""}':'{"word":"英語の表現","example":"英語の例文","imageUrl":""}';
+      const task=recall?'場面の始まりから終わりまで自然な短い英会話を書いてください。提示済みの会話があれば変更せず使い、word には会話内の学習対象をそのまま入れてください。複数の対象は | で区切ります。':'自然な短い英語の例文を1つ書いてください。';
+      const request=`英語学習カードを1枚作ってください。覚えたい表現：${word}${recall&&prompt?`\n出題する日本語：${prompt}`:''}\n${task} 場面が伝わる文字なしの画像を1枚、可能なら別添で生成してください。JSONは ${shape} の形式で返してください。公開できる実在のHTTPS画像URLがある場合だけ imageUrl に入れ、それ以外は空にしてください。架空のURLやプレースホルダーは不要です。`;
       try{await navigator.clipboard.writeText(request);$('quizEditorStatus').textContent='AIへの依頼文をコピーしました。'}catch{
         const field=$('quizAiRequest');field.hidden=false;field.value=request;field.select();
         $('quizEditorStatus').textContent='選択された依頼文をコピーしてください。';
@@ -2241,11 +2298,13 @@ london|ロンドン（地名）
         const data=JSON.parse(fenced?fenced[1]:content);
         const word=typeof data?.word==='string'?clean(data.word):'',example=typeof data?.example==='string'?clean(data.example):'';
         const inputUrl=clean(data?.imageUrl),url=safeQuizImageUrl(inputUrl);
-        if(!word||word.length>150||!example||example.length>600||inputUrl&&(!url||url.length>2048))throw new Error('Malformed quiz card');
+        const recall=quizEditingMode==='recall',prompt=typeof data?.prompt==='string'?clean(data.prompt):clean($('quizPrompt').value);
+        if(!word||word.length>150||!example||example.length>$('quizExample').maxLength||inputUrl&&(!url||url.length>2048)||recall&&(!prompt||prompt.length>500))throw new Error('Malformed quiz card');
+        if(recall)$('quizPrompt').value=prompt;
         $('quizWord').value=word;$('quizExample').value=example;
         if(url)$('quizImageUrl').value=url;
         status.textContent=url?'入力欄に取り込みました。内容を確認して保存してください。':'入力欄に取り込みました。生成した画像は画像欄で添付できます。';
-      }catch{status.textContent='有効なJSONを貼り付けてください。word と example が必要です。画像URLはHTTPSのみ対応します。'}
+      }catch{status.textContent=`有効なJSONを貼り付けてください。${quizEditingMode==='recall'?'word、prompt、example が必要です。':'word と example が必要です。'}画像URLはHTTPSのみ対応します。`}
     }
     async function saveQuizCard(event){
       event.preventDefault();
@@ -2253,9 +2312,15 @@ london|ロンドン（地名）
       const word=clean($('quizWord').value),example=clean($('quizExample').value),inputUrl=clean($('quizImageUrl').value);
       const url=safeQuizImageUrl(inputUrl),file=$('quizImageFile').files?.[0],status=$('quizEditorStatus');
       if(!word||!example){status.textContent='英語表現と例文を入力してください。';return}
+      const recall=quizEditingMode==='recall',prompt=clean($('quizPrompt').value);
+      if(recall&&!prompt){status.textContent='出題する日本語を入力してください。';return}
       if(inputUrl&&!url){status.textContent='画像URLはHTTPSで入力してください。';return}
       if(file&&!/^image\/(jpeg|png|webp|gif)$/.test(file.type)){status.textContent='JPEG、PNG、WebP、GIFを選択してください。';return}
       const existing=quizItems.find(item=>item.id===quizEditingId),prior=existing?quizCardContent(existing):{};
+      const focus=recall?(existing?.answer===word&&prior.focus?.length?prior.focus:word.split('|').map(clean).filter(Boolean)):[];
+      if(recall&&(!focus.length||focus.some(term=>!quizHighlightPattern([term])?.test(example)))){
+        status.textContent='太字にしたい英語表現を、会話の中にある形で入力してください。';return;
+      }
       const id=existing?.id||makeId('quiz'),scope=getStorageKey(),tags=parseTags($('quizTags').value).filter(tag=>!isReservedTag(tag));
       quizSaving=true;$('quizSaveButton').disabled=true;$('quizEditorClose').disabled=true;
       try{
@@ -2264,8 +2329,8 @@ london|ロンドン（地名）
           status.textContent='画像ファイルを添付するか、画像URLを入力してください。';return;
         }
         if(scope!==getStorageKey())throw new Error('同期先が変わりました。もう一度保存してください。');
-        const content={example,...(file?{}:url?{imageUrl:url}:prior.imageId?{imageId:prior.imageId}:{})};
-        upsertLocalItem({...existing,id,kind:'quiz',prompt:existing?.prompt||word,answer:word,en:JSON.stringify(content),tags,position:existing?.position??Date.now()});
+        const content={example,...(recall?{mode:'recall',focus}:{}),...(file?{}:url?{imageUrl:url}:prior.imageId?{imageId:prior.imageId}:{})};
+        upsertLocalItem({...existing,id,kind:'quiz',prompt:recall?prompt:existing?.prompt||word,answer:word,en:JSON.stringify(content),tags,position:existing?.position??Date.now()});
         if($('quizTagFilter').value&&!tags.includes($('quizTagFilter').value))$('quizTagFilter').value='';
         if(!existing){quizCurrentId=id;quizRevealed=false}
         $('quizEditor').close();
@@ -2484,6 +2549,11 @@ london|ロンドン（地名）
       $('excludeCurrent').addEventListener('click',()=>{const item=speakingQueue[speakingIndex];if(!item)return;const existing=customItems.find(x=>x.id===item.id);upsertLocalItem({...item,...existing,id:item.id,kind:'sentence',excluded:!item.excluded,position:item.position||Date.now()});renderAll()});$('editCurrent').addEventListener('click',()=>{const item=speakingQueue[speakingIndex];if(item)editSentence(item.id)});document.querySelectorAll('.grade-btn').forEach(b=>b.addEventListener('click',()=>{const item=speakingQueue[speakingIndex];if(item)gradePhrase(item.id,b.dataset.grade)}));
       $('speakingList').addEventListener('click',e=>{const b=e.target.closest('.jump-speaking');if(!b)return;const idx=speakingQueue.findIndex(x=>x.id===b.dataset.id);if(idx>=0){stopSpeech();speakingIndex=idx;renderSpeakingCurrent();window.scrollTo({top:0,behavior:'smooth'})}});
       $('homeSpeakButton').addEventListener('click',()=>{const item=reviewQueue[reviewIndex];if(item)speak(item.en,'en-US')});$('homeSkipButton').addEventListener('click',()=>{if(!reviewQueue.length)return;reviewIndex=(reviewIndex+1)%reviewQueue.length;renderHomeReview()});
+      $('quizMode').addEventListener('change',()=>{
+        stopSpeech();
+        localStorage.setItem(QUIZ_MODE_STORAGE_KEY,$('quizMode').value);
+        $('quizTagFilter').value='';quizCurrentId='';quizRevealed=false;renderQuiz();
+      });
       $('quizTagFilter').addEventListener('change',()=>{quizCurrentId='';quizRevealed=false;renderQuiz()});
       $('quizAddButton').addEventListener('click',()=>openQuizEditor());
       $('quizEditorClose').addEventListener('click',()=>{if(!quizSaving)$('quizEditor').close()});
@@ -2502,7 +2572,8 @@ london|ロンドン（地名）
           stopSpeech();speak(event.target.closest('#quizSpeakExample')?quizCardContent(item).example:item.answer,'en-US');return;
         }
         const grade=event.target.closest('[data-quiz-grade]')?.dataset.quizGrade;
-        if(quizRevealed&&QUIZ_GRADES.some(([value])=>value===grade)){
+        const grades=$('quizMode').value==='recall'?RECALL_GRADES:QUIZ_GRADES;
+        if(quizRevealed&&grades.some(([value])=>value===grade)){
           stopSpeech();
           const next=calculateQuizSrs(readSrs(item.id),grade);
           saveSrs(item.id,next,true);
@@ -2567,7 +2638,7 @@ london|ロンドン（地名）
     function saveLearningSettings(){localStorage.setItem(SPEAKING_MODE_STORAGE_KEY,$('speakingMode').value);localStorage.setItem(SPEAKING_REPEAT_STORAGE_KEY,$('repeatCount').value);localStorage.setItem(SPEAKING_RATE_STORAGE_KEY,$('speakingRate').value);localStorage.setItem(VOICE_PREF_STORAGE_KEY,$('voicePreference').value);localStorage.setItem(KEEP_AWAKE_STORAGE_KEY,$('keepAwakeToggle').checked?'1':'0')}
     function loadLearningSettings(){const mode=localStorage.getItem(SPEAKING_MODE_STORAGE_KEY)||'ja-en';if([...$('speakingMode').options].some(o=>o.value===mode))$('speakingMode').value=mode;const rep=localStorage.getItem(SPEAKING_REPEAT_STORAGE_KEY)||'1';$('repeatCount').value=rep;const rate=localStorage.getItem(SPEAKING_RATE_STORAGE_KEY)||'0.92';$('speakingRate').value=rate;const voice=localStorage.getItem(VOICE_PREF_STORAGE_KEY)||'default';$('voicePreference').value=voice;$('keepAwakeToggle').checked=localStorage.getItem(KEEP_AWAKE_STORAGE_KEY)==='1';$('reviewDailyLimit').value=localStorage.getItem(DAILY_LIMIT_STORAGE_KEY)||'20'}
 
-    function init(){loadSyncConfig();loadUserTags();loadLocalItems();if(!isSupabaseConfigured()){seedBuiltinPodcastPacks();seedAllPodcastMemos()}loadLearningSettings();if(localStorage.getItem(DRAWER_COLLAPSED_STORAGE_KEY)==='1'&&!isCompactLayout())document.body.classList.add('drawer-collapsed');bindEvents();renderAll();setSyncStatus(isSupabaseConfigured()?'同期待機中':'ローカル保存中（Supabase未設定）',!isSupabaseConfigured());if(isSupabaseConfigured())syncWithCloud('startup');syncTimer=setInterval(()=>syncWithCloud('auto'),SYNC_INTERVAL_MS);if(canUseSpeech()){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch{}}}
+    function init(){loadSyncConfig();loadUserTags();loadLocalItems();if(!isSupabaseConfigured()){seedBuiltinPodcastPacks();seedAllPodcastMemos()}loadLearningSettings();$('quizMode').value=localStorage.getItem(QUIZ_MODE_STORAGE_KEY)==='vocab'?'vocab':'recall';if(localStorage.getItem(DRAWER_COLLAPSED_STORAGE_KEY)==='1'&&!isCompactLayout())document.body.classList.add('drawer-collapsed');bindEvents();renderAll();setSyncStatus(isSupabaseConfigured()?'同期待機中':'ローカル保存中（Supabase未設定）',!isSupabaseConfigured());if(isSupabaseConfigured())syncWithCloud('startup');syncTimer=setInterval(()=>syncWithCloud('auto'),SYNC_INTERVAL_MS);if(canUseSpeech()){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch{}}}
     init();
   })();
   </script>
