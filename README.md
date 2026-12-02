@@ -10,7 +10,7 @@ GitHub Pagesで公開するための英語学習アプリです。
 - `assets/b1-cafe-weekend.js` と `assets/b1-cafe-weekend.mp3`: カフェを題材にしたB1台本と豪州英語のナレーション。音声は [Data Craftsmanの豪州英語Piperモデル](https://huggingface.co/DataCraftsmanAustralia/piper-en_AU-librivox-medium)（Ophelia Darcy、ベース音声 Jenny (Dioco)）で生成。
 - `assets/idiom-dialogues.js` と `assets/idiom-dialogues.mp3`: [元動画](https://youtu.be/-hNLtsV4qXk)の文字起こしから抜粋した20表現・38場面。Kokoroの女性音声Heartで一人の用例を読み、対話はAをHeart、Bを男性音声Michaelに割り当てています。初期再生速度は0.85倍です。
 - `assets/idiom-practice.js` と `assets/idiom-practice.mp3`: 上記の教材を使った20問の穴埋め。イディオムの直前で無音になり、初期速度0.85倍で約4秒後に正解を含むセリフが流れます。
-- `assets/situational-dialogues.js`: 日常英会話8場面の英文、和訳、学習フレーズ。ElevenLabsの音声未追加時もスクリプトは利用できます。
+- `assets/situational-dialogues.js` と `assets/situational-dialogues.mp3`: 日常英会話8場面の英文、和訳、学習フレーズ。音声はEleven v4（A: Talia、B: Darian）で生成。各場面から再生でき、初期速度は0.85倍です。
 - `assets/vocab-study-scenes.jpg`: 単語クイズの初期カード5枚に使う生成イラスト。
 - `assets/imagery-recall-cards.js`: イメージ想起クイズの11問。日本語の問題文、英語の会話全文、強調する表現、イラストの位置をまとめています。
 - `assets/imagery-recall-a.jpg` と `assets/imagery-recall-b.jpg`: 遊園地、身支度、買い物、カフェ、通学や外出、英語練習、イタリア料理店など、会話の場面を文字や吹き出しなしのアニメ風で描いた生成イラスト。
