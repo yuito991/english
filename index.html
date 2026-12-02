@@ -68,6 +68,7 @@
     .transcript-sentence[data-listening-cue].memoed{cursor:auto}
     @media(max-width:860px){.podcast-listening{top:var(--topbar)}.transcript-sentence[data-listening-cue]{scroll-margin-top:calc(var(--topbar) + 112px)}}
     @media(max-width:620px){.listening-actions{grid-column:2}}
+    .dialogue-target{margin-top:5px;color:var(--primary2);font-size:12px;white-space:pre-line}
   </style>
 </head>
 <body>
@@ -254,6 +255,7 @@
   <script src="assets/b1-cafe-weekend.js"></script>
   <script src="assets/idiom-dialogues.js?v=source-expanded"></script>
   <script src="assets/idiom-practice.js"></script>
+  <script src="assets/situational-dialogues.js"></script>
   <script>
   (()=>{
     'use strict';
@@ -299,7 +301,8 @@
     const B1_CAFE_LESSON=typeof B1_CAFE_LISTENING_LESSON==='undefined'?null:B1_CAFE_LISTENING_LESSON;
     const IDIOM_LESSON=typeof IDIOM_DIALOGUES_LESSON==='undefined'?null:IDIOM_DIALOGUES_LESSON;
     const IDIOM_PRACTICE=typeof IDIOM_PRACTICE_LESSON==='undefined'?null:IDIOM_PRACTICE_LESSON;
-    const LISTENING_LESSONS=[A2_LESSON,B1_CAFE_LESSON,IDIOM_LESSON,IDIOM_PRACTICE].filter(Boolean);
+    const SITUATIONAL_LESSON=typeof SITUATIONAL_DIALOGUES_LESSON==='undefined'?null:SITUATIONAL_DIALOGUES_LESSON;
+    const LISTENING_LESSONS=[A2_LESSON,B1_CAFE_LESSON,IDIOM_LESSON,IDIOM_PRACTICE,SITUATIONAL_LESSON].filter(Boolean);
     const KEVIN_PODCAST_ID='builtin-podcast-kevin-japan-parents';
     const KEVIN_TRANSLATIONS=`
 ［英語以外の音声］ポッドキャストへようこそ。みなさん、こんにちは。よし、これを取り上げよう。
@@ -2318,7 +2321,13 @@ london|ロンドン（地名）
       const rows=transcriptItems(),remembered=localStorage.getItem(ACTIVE_PODCAST_STORAGE_KEY)||'';
       if(!activePodcastId&&rows.some(x=>x.id===remembered))activePodcastId=remembered;
       if(activePodcastId&&!rows.some(x=>x.id===activePodcastId)){activePodcastId='';localStorage.removeItem(ACTIVE_PODCAST_STORAGE_KEY)}
-      $('podcastPicker').innerHTML=rows.length?rows.map(row=>{const data=parseTranscriptRow(row),selected=row.id===activePodcastId,lesson=podcastListeningLesson(row);return `<button class="podcast-option${selected?' active':''}" type="button" data-id="${escapeHtml(row.id)}" role="option" aria-selected="${selected?'true':'false'}"><span class="podcast-option-bullet" aria-hidden="true"></span><span class="podcast-option-copy"><strong>${escapeHtml(data.title||row.prompt||'名称未設定')}</strong><small>${data.entries.length}${lesson?.gapSeconds?'問':'セット'}${lesson?' · 音声付き':''}</small></span></button>`}).join(''):'<div class="transcript-empty">保存済みスクリプトはありません。</div>';
+      $('podcastPicker').innerHTML=rows.length?rows.map(row=>{
+        const data=parseTranscriptRow(row),selected=row.id===activePodcastId,lesson=podcastListeningLesson(row);
+        const title=podcastDisplayTitle(data.title||row.prompt||'名称未設定',lesson);
+        const unit=lesson?.gapSeconds?'問':lesson?.audioProvider?'場面':'セット';
+        const audioStatus=lesson?.audio?' · 音声付き':lesson?.audioProvider?' · 音声未追加':'';
+        return `<button class="podcast-option${selected?' active':''}" type="button" data-id="${escapeHtml(row.id)}" role="option" aria-selected="${selected?'true':'false'}"><span class="podcast-option-bullet" aria-hidden="true"></span><span class="podcast-option-copy"><strong>${escapeHtml(title)}</strong><small>${data.entries.length}${unit}${audioStatus}</small></span></button>`;
+      }).join(''):'<div class="transcript-empty">保存済みスクリプトはありません。</div>';
       $('deletePodcastButton').disabled=!activePodcastId;
       $('podcastEditorHeading').textContent=activePodcastId?'スクリプトを編集':'新規スクリプトを作成';
     }
@@ -2333,6 +2342,7 @@ london|ロンドン（地名）
       const scope=stableScopeSuffix();
       return LISTENING_LESSONS.find(lesson=>row.id===`${lesson.id}-${scope}`)||null;
     }
+    function podcastDisplayTitle(title,lesson){return lesson?.audio&&lesson.audioCredit?`${title} · ${lesson.audioCredit}`:title}
     function renderPodcastAudioLabel(){
       const audio=$('podcastAudio'),status=$('podcastAudioStatus'),lesson=activeListeningLesson;
       let label=lesson?.audioLabel||'米国英語・合成音声';
@@ -2394,21 +2404,22 @@ london|ロンドン（地名）
       const shown=all.map((entry,index)=>{
         const cue=cueByText.get(entry.en);
         return {entry,index,cue,scene:activeListeningLesson?.entries[cue]};
-      }).filter(({entry,scene})=>!query||`${entry.en} ${entry.ja} ${scene?.idiom||''} ${scene?.setting||''}`.toLowerCase().includes(query));
+      }).filter(({entry,scene})=>!query||`${entry.en} ${entry.ja} ${scene?.idiom||''} ${scene?.setting||''} ${scene?.target||''}`.toLowerCase().includes(query));
       const language=activeListeningLesson?.language||'en-US';
       const openTranslations=openTranscriptTranslations.get(activePodcastId)||new Set();
-      const unit=activeListeningLesson?.gapSeconds?'問':activeListeningLesson===IDIOM_LESSON&&IDIOM_LESSON?'場面':'セット';
+      const unit=activeListeningLesson?.gapSeconds?'問':activeListeningLesson&&(activeListeningLesson===IDIOM_LESSON||activeListeningLesson.audioProvider)?'場面':'セット';
       $('transcriptCount').textContent=query?`${shown.length} / ${all.length}${unit}`:`${all.length}${unit}`;
       $('transcriptSentenceList').innerHTML=shown.length?shown.map(({entry,index,cue,scene})=>{
         const key=transcriptEntryKey(entry),memoId=memoed.get(key)||'',done=Boolean(memoId),translationKey=`${index}-${stableTextHash(key)}`;
-        const hasCue=cue!==undefined;
+        const hasCue=Boolean(activeListeningLesson?.audio)&&Number.isFinite(scene?.start);
         const displayNumber=scene?.idiom||scene?.answer?cue+1:entry.number||index+1;
-        const heading=scene?.answer?`<div class="dialogue-meta"><span>${escapeHtml(scene.setting)}</span></div>`:scene?.idiom?`<div class="dialogue-meta"><strong lang="${escapeHtml(language)}">${escapeHtml(scene.idiom)}</strong><span>${escapeHtml(scene.setting)}</span><span>${escapeHtml(scene.origin)}</span></div>`:'';
-        const foldedText=scene?.answer||entry.ja;
+        const heading=scene?.idiom?`<div class="dialogue-meta"><strong lang="${escapeHtml(language)}">${escapeHtml(scene.idiom)}</strong><span>${escapeHtml(scene.setting)}</span><span>${escapeHtml(scene.origin)}</span></div>`:scene?.setting?`<div class="dialogue-meta"><span>${escapeHtml(scene.setting)}</span></div>`:'';
+        const target=scene?.target?`<div class="dialogue-target" lang="${escapeHtml(language)}">${escapeHtml(scene.target)}</div>`:'';
+        const foldedText=scene?.answer||[entry.ja,scene?.prompt&&`出題：${scene.prompt}`,scene?.description&&`場面：${scene.description}`].filter(Boolean).join('\n\n');
         const folded=`<details class="transcript-translation" data-podcast-id="${escapeHtml(activePodcastId)}" data-translation-key="${translationKey}"${openTranslations.has(translationKey)?' open':''}><summary><span class="translation-show">${scene?.answer?'正解を表示':'和訳を表示'}</span><span class="translation-hide">${scene?.answer?'正解を閉じる':'和訳を閉じる'}</span></summary><div class="transcript-ja" lang="${scene?.answer?escapeHtml(language):'ja'}">${escapeHtml(foldedText)}</div></details>`;
         const memoButton=`<button class="ghost transcript-add" type="button" data-index="${index}">${done?'メモを見る':'＋ メモ'}</button>`;
         const actions=hasCue?`<div class="listening-actions"><button class="ghost transcript-add listening-seek" type="button" data-cue="${cue}" title="この段落から再生" aria-label="段落${index+1}から再生">▶ ここから</button>${memoButton}</div>`:memoButton;
-        return `<div class="transcript-sentence${done?' memoed':''}"${hasCue?` data-listening-cue="${cue}"`:''}${done&&!hasCue?` data-memo-id="${escapeHtml(memoId)}" role="button" tabindex="0" aria-label="この文章のメモを見る"`:''}><span class="transcript-number">${escapeHtml(displayNumber)}</span><div class="transcript-text">${heading}<div class="transcript-en${heading?' dialogue-lines':''}"${hasCue?` lang="${escapeHtml(language)}"`:''}>${escapeHtml(entry.en||'—')}</div>${foldedText?folded:''}</div>${actions}</div>`;
+        return `<div class="transcript-sentence${done?' memoed':''}"${hasCue?` data-listening-cue="${cue}"`:''}${done&&!hasCue?` data-memo-id="${escapeHtml(memoId)}" role="button" tabindex="0" aria-label="この文章のメモを見る"`:''}><span class="transcript-number">${escapeHtml(displayNumber)}</span><div class="transcript-text">${heading}<div class="transcript-en${heading?' dialogue-lines':''}"${scene?` lang="${escapeHtml(language)}"`:''}>${escapeHtml(entry.en||'—')}</div>${target}${foldedText?folded:''}</div>${actions}</div>`;
       }).join(''):`<div class="transcript-empty">${all.length?'検索に一致する文章がありません。':'「新規作成」または既存のスクリプトを選んでください。'}</div>`;
       updateListeningHighlight(true);
     }
@@ -2426,7 +2437,7 @@ london|ロンドン（地名）
     function renderPodcastWorkspace(){
       renderPodcastSelector();const row=currentTranscriptRow(),data=currentTranscriptData();
       if(row){if(document.activeElement!==$('podcastTitleInput'))$('podcastTitleInput').value=data.title||'';if(document.activeElement!==$('transcriptInput'))$('transcriptInput').value=data.formatted||formatTranscriptEntries(data.entries)||data.raw||'';$('transcriptStatus').textContent=`保存済み：${data.entries.length}セット`;}else if(!$('transcriptInput').value){$('transcriptStatus').textContent='文字起こしを添付するか貼り付けてください。'}
-      $('activePodcastTitle').textContent=row?(data.title||'名称未設定のスクリプト'):'スクリプトを選択してください';$('podcastMemoOpenButton').disabled=!row;$('podcastMemoPaneButton').disabled=!row;
+      $('activePodcastTitle').textContent=row?podcastDisplayTitle(data.title||'名称未設定のスクリプト',podcastListeningLesson(row)):'スクリプトを選択してください';$('podcastMemoOpenButton').disabled=!row;$('podcastMemoPaneButton').disabled=!row;
       renderPodcastListening(row);renderTranscriptSentences();renderPodcastMemos();
     }
     async function saveTranscriptFromInput(auto=false){
