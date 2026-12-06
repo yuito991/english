@@ -103,13 +103,47 @@ const IMAGERY_RECALL_CARDS = [
       'A: Yeah, I love Italian food too!'
     ],
     scene: 'ピザやブルスケッタを囲み、イタリア料理について話す友人たち'
+  },
+  {
+    prompt: 'IT企業に就職が決まったんだ！来月から働き始めるよ。',
+    targets: ['got a job at a tech company', "I'm starting next month."],
+    dialogue: [
+      'A: What have you been up to lately?',
+      "B: I got a job at a tech company! I'm starting next month.",
+      'A: Oh, congratulations!'
+    ],
+    scene: '就職が決まって喜びの拳を突き上げる青年と、驚きながら祝福する友人'
+  },
+  {
+    prompt: 'いろんな文化を経験して視野を広げたいんだ。',
+    targets: ['broaden my perspective', 'by experiencing different cultures'],
+    dialogue: [
+      'I want to broaden my perspective by experiencing different cultures.'
+    ],
+    scene: '異文化交流会で、料理や楽器に目を輝かせて両手を広げる留学生'
+  },
+  {
+    prompt: 'どこに行っても英語が聞こえるのは初めてなんだ。',
+    targets: ["It's my first time hearing", 'everywhere I go'],
+    dialogue: [
+      "It's my first time hearing English everywhere I go."
+    ],
+    scene: 'オーストラリアの街角で、周囲の会話に驚き目を見開いて耳に手を当てる留学生'
+  },
+  {
+    prompt: '日本とオーストラリアの違いについて話したいんだ。',
+    targets: ['talk about', 'differences between Japan and Australia'],
+    dialogue: [
+      'I want to talk about differences between Japan and Australia.'
+    ],
+    scene: 'おにぎりとミートパイを囲み、身振り豊かに違いを語る留学生とホストファミリー'
   }
 ].map(({prompt,targets,focus=targets,dialogue,scene},index)=>{
-  const cell=index%6;
+  const column=index%4,row=Math.floor(index/4);
   return {
     id:`builtin-imagery-recall-${String(index+1).padStart(2,'0')}`,
     kind:'quiz',mode:'recall',prompt,answer:targets.join(' | '),
     example:dialogue.join('\n'),focus,position:index+1,tags:[],
-    illustration:[cell%3*50,cell<3?0:100,scene,index<6?'recall-a':'recall-b']
+    illustration:[column*100/3,row*100/3,scene,'recall-reactions']
   };
 });

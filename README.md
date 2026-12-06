@@ -12,8 +12,8 @@ GitHub Pagesで公開するための英語学習アプリです。
 - `assets/idiom-practice.js` と `assets/idiom-practice.mp3`: 上記の教材を使った20問の穴埋め。イディオムの直前で無音になり、初期速度0.85倍で約4秒後に正解を含むセリフが流れます。
 - `assets/situational-dialogues.js` と `assets/situational-dialogues.mp3`: 日常英会話8場面の英文、和訳、学習フレーズ。音声はEleven v4（A: Talia、B: Darian）で生成。各場面から再生でき、初期速度は0.85倍です。
 - `assets/vocab-study-scenes.jpg`: 単語クイズの初期カード5枚に使う生成イラスト。
-- `assets/imagery-recall-cards.js`: イメージ想起クイズの11問。日本語の問題文、英語の会話全文、強調する表現、イラストの位置をまとめています。
-- `assets/imagery-recall-a.jpg` と `assets/imagery-recall-b.jpg`: 遊園地、身支度、買い物、カフェ、通学や外出、英語練習、イタリア料理店など、会話の場面を文字や吹き出しなしのアニメ風で描いた生成イラスト。
+- `assets/imagery-recall-cards.js`: イメージ想起クイズの15問。日本語の問題文、英語の原文、強調する表現、イラストの位置をまとめています。
+- `assets/imagery-recall-reactions.jpg`: 15場面のイラストを並べた4列×4行の画像。遊園地、就職の報告、オーストラリアでの交流などを、文字や吹き出しなしで、表情と身振りを誇張したアニメ風に描いています。左上から問題順に使い、最後の1枠は未使用です。
 - `outputs/osaru_english.html`: 作業用の元ファイル
 - `outputs/supabase_setup.sql`: Supabase同期用のSQL
 

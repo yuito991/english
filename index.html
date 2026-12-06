@@ -47,6 +47,7 @@
     .quiz-card,.quiz-deck{max-width:720px;margin:0 auto}.quiz-card{padding:18px;text-align:center;overflow-wrap:anywhere}.quiz-word{font-size:clamp(24px,3rem,36px);font-weight:900;line-height:1.3;margin:4px 0 12px}.quiz-actions{justify-content:center}.quiz-back{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}.quiz-visual{display:block;width:min(100%,210px);max-height:210px;object-fit:contain;margin:0 auto;border-radius:8px;background:#f4f6fb}.quiz-illustration{aspect-ratio:1;background-image:url(assets/vocab-study-scenes.jpg);background-size:300% 200%;background-repeat:no-repeat}.quiz-example{font-size:17px;line-height:1.5;margin:9px 0;white-space:pre-wrap}.quiz-card .review-actions{gap:5px}.quiz-card .review-actions button{padding:5px 2px;font-size:13px;min-height:46px;border-radius:8px}.quiz-card .review-actions small{display:block;font-weight:650}.quiz-deck{margin-top:12px}.quiz-deck summary,.quiz-ai summary{cursor:pointer;font-weight:850;padding:8px 0}.quiz-deck-items{max-height:320px;overflow:auto;display:grid;gap:5px}.quiz-deck-items strong,.quiz-deck-items span{overflow-wrap:anywhere}.quiz-edit-dialog{width:min(530px,calc(100% - 24px));max-height:calc(100dvh - 24px);border:1px solid var(--line);border-radius:8px;padding:16px;color:var(--text);overflow:auto}.quiz-edit-dialog::backdrop{background:rgba(17,24,39,.38)}.quiz-edit-dialog h2{font-size:18px;margin:0}.quiz-edit-dialog textarea{min-height:68px}.quiz-edit-dialog input[type=file]{max-width:100%;min-width:0}.quiz-ai{border-top:1px solid var(--line)}.quiz-ai .hint{margin:0}.feedback{min-height:24px;font-weight:850;line-height:1.5;margin-top:10px}
     @media(max-width:560px){.quiz-card{padding:14px}.quiz-word{font-size:28px}.quiz-visual{width:min(100%,165px);max-height:165px}.quiz-example{font-size:16px}.quiz-card .review-actions{grid-template-columns:repeat(4,minmax(0,1fr))}}
     .quiz-illustration.recall-a{background-image:url(assets/imagery-recall-a.jpg)}.quiz-illustration.recall-b{background-image:url(assets/imagery-recall-b.jpg)}
+    .quiz-illustration.recall-reactions{background-image:url(assets/imagery-recall-reactions.jpg);background-size:400% 400%}
     .quiz-word.recall{font-size:25px;white-space:pre-wrap;margin:14px 0}.quiz-dialogue{max-width:520px;margin:0 auto;text-align:left}.quiz-dialogue strong{font-weight:900;color:var(--primary2)}
     .quiz-card .review-actions.recall{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}.quiz-card .review-actions.recall [data-quiz-grade=good]{color:var(--good);background:var(--goodbg)}.quiz-card .review-actions.recall [data-quiz-grade=again]{color:var(--bad);background:var(--badbg)}
     @media(max-width:560px){.quiz-word.recall{font-size:21px}.quiz-card .review-actions.recall button{font-size:12px}.quiz-card .quiz-dialogue .quiz-example{margin:6px 0}}
@@ -261,7 +262,7 @@
   <script src="assets/idiom-dialogues.js?v=source-expanded"></script>
   <script src="assets/idiom-practice.js"></script>
   <script src="assets/situational-dialogues.js"></script>
-  <script src="assets/imagery-recall-cards.js"></script>
+  <script src="assets/imagery-recall-cards.js?v=reactions"></script>
   <script>
   (()=>{
     'use strict';
@@ -2202,7 +2203,7 @@ london|ロンドン（地名）
         slot.replaceChildren(img);img.src=src;
       }else if(card.illustration){
         const [x,y,alt,sheet]=card.illustration;
-        const imageClass=sheet==='recall-a'||sheet==='recall-b'?' '+sheet:'';
+        const imageClass=['recall-a','recall-b','recall-reactions'].includes(sheet)?' '+sheet:'';
         slot.innerHTML=`<div class="quiz-visual quiz-illustration${imageClass}" role="img" aria-label="${escapeHtml(alt)}" style="background-position:${x}% ${y}%"></div>`;
       }else{
         slot.textContent='画像が未登録です。';
