@@ -52,6 +52,7 @@
     @media(max-width:560px){.quiz-card{padding:14px}.quiz-word{font-size:28px}.quiz-visual{width:min(100%,165px);max-height:165px}.quiz-example{font-size:16px}.quiz-card .review-actions{grid-template-columns:repeat(4,minmax(0,1fr))}}
     .quiz-illustration.recall-a{background-image:url(assets/imagery-recall-a.jpg)}.quiz-illustration.recall-b{background-image:url(assets/imagery-recall-b.jpg)}
     .quiz-illustration.recall-reactions{background-image:url(assets/imagery-recall-reactions.jpg);background-size:400% 400%}
+    .quiz-illustration.recall-listening{background-image:url(assets/listening-recall-scenes.jpg);background-size:400% 400%}
     .quiz-word.recall{font-size:25px;white-space:pre-wrap;margin:14px 0}.quiz-dialogue{max-width:520px;margin:0 auto;text-align:left}.quiz-dialogue strong{font-weight:900;color:var(--primary2)}
     .quiz-card .review-actions.recall{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}.quiz-card .review-actions.recall [data-quiz-grade=good]{color:var(--good);background:var(--goodbg)}.quiz-card .review-actions.recall [data-quiz-grade=again]{color:var(--bad);background:var(--badbg)}
     @media(max-width:560px){.quiz-word.recall{font-size:21px}.quiz-card .review-actions.recall button{font-size:12px}.quiz-card .quiz-dialogue .quiz-example{margin:6px 0}}
@@ -139,7 +140,7 @@
       </section>
 
       <section id="quiz" class="page">
-        <div class="page-head"><h1>単語クイズ</h1><div class="page-actions"><select id="quizMode" class="input-small" aria-label="クイズの種類"><option value="recall">イメージ想起</option><option value="vocab">単語カード</option></select><select id="quizTagFilter" class="input-small" aria-label="クイズのタグ"></select><button id="quizAddButton" class="primary" type="button">＋ カード追加</button></div></div>
+        <div class="page-head"><h1>単語クイズ</h1><div class="page-actions"><select id="quizMode" class="input-small" aria-label="クイズの種類"><option value="recall">イメージ想起</option><option value="listening">リスニング教材</option><option value="vocab">単語カード</option></select><select id="quizTagFilter" class="input-small" aria-label="クイズのタグ"></select><button id="quizAddButton" class="primary" type="button">＋ カード追加</button></div></div>
         <div class="panel quiz-card"><div class="review-meta"><span id="quizStatus" class="pill" role="status"></span></div><div id="quizReview"></div></div>
         <details id="quizDeck" class="quiz-deck"><summary>カード一覧</summary><div id="quizDeckItems" class="quiz-deck-items"></div></details>
         <dialog id="quizEditor" class="quiz-edit-dialog" aria-labelledby="quizEditorTitle">
@@ -267,6 +268,7 @@
   <script src="assets/idiom-practice.js"></script>
   <script src="assets/situational-dialogues.js"></script>
   <script src="assets/imagery-recall-cards.js?v=reactions"></script>
+  <script src="assets/listening-recall-cards.js"></script>
   <script>
   (()=>{
     'use strict';
@@ -310,6 +312,7 @@
     const QUIZ_GRADES=[['again','忘れた'],['hard','難しい'],['good','覚えた'],['easy','簡単']];
     const RECALL_GRADES=[['good','思い出せた'],['hard','少し迷った'],['again','思い出せなかった']];
     const RECALL_QUIZZES=typeof IMAGERY_RECALL_CARDS==='undefined'?[]:IMAGERY_RECALL_CARDS;
+    const LISTENING_QUIZZES=typeof LISTENING_RECALL_CARDS==='undefined'?[]:LISTENING_RECALL_CARDS;
     const PODCAST_MEMO_TEMPLATE_VERSION='podcast-word-chunks-v2';
     const A2_LESSON=typeof A2_LISTENING_LESSON==='undefined'?null:A2_LISTENING_LESSON;
     const B1_CAFE_LESSON=typeof B1_CAFE_LISTENING_LESSON==='undefined'?null:B1_CAFE_LISTENING_LESSON;
@@ -2091,7 +2094,7 @@ london|ロンドン（地名）
     function setSyncStatus(msg,warn=false){const el=$('syncStatus');el.textContent=msg;el.className='pill'+(warn?' bad':'')}
 
     function rebuildLearningData(){
-      const sentenceMap=new Map(INITIAL_SENTENCES.map(x=>[x.id,{...x}]));const quizMap=new Map([...INITIAL_QUIZZES,...RECALL_QUIZZES].map(x=>[x.id,{...x}]));
+      const sentenceMap=new Map(INITIAL_SENTENCES.map(x=>[x.id,{...x}]));const quizMap=new Map([...INITIAL_QUIZZES,...RECALL_QUIZZES,...LISTENING_QUIZZES].map(x=>[x.id,{...x}]));
       customItems.filter(x=>!x.deleted_at&&!isMetaItem(x)).sort((a,b)=>a.position-b.position).forEach(item=>{
         if(item.kind==='sentence'&&item.ja&&item.en)sentenceMap.set(item.id,{...(sentenceMap.get(item.id)||{}),...item});
         if(item.kind==='quiz'&&item.answer)quizMap.set(item.id,{...quizMap.get(item.id),...item});
@@ -2154,9 +2157,10 @@ london|ロンドン（地名）
     function safeQuizImageUrl(value){
       try{const url=new URL(clean(value));return url.protocol==='https:'&&!url.username&&!url.password?url.href:''}catch{return ''}
     }
+    function isRecallQuizMode(mode){return mode==='recall'||mode==='listening'}
     function quizCardContent(item){
       let data={};try{data=JSON.parse(item.en||'{}')||{}}catch{}
-      const mode=data.mode==='recall'||item.mode==='recall'?'recall':'vocab';
+      const mode=isRecallQuizMode(data.mode)?data.mode:isRecallQuizMode(item.mode)?item.mode:'vocab';
       const focus=Array.isArray(data.focus)?data.focus.filter(term=>typeof term==='string'&&clean(term)):item.focus||[];
       return {mode,focus,example:typeof data.example==='string'&&clean(data.example)||item.example||'',imageUrl:safeQuizImageUrl(data.imageUrl),imageId:typeof data.imageId==='string'?data.imageId:'',illustration:item.illustration};
     }
@@ -2186,7 +2190,7 @@ london|ロンドン（地名）
     }
     function renderQuizDeck(items,states){
       if(!$('quizDeck').open)return;
-      const recall=$('quizMode').value==='recall';
+      const recall=isRecallQuizMode($('quizMode').value);
       const key=JSON.stringify(items.map(item=>[item.id,recall?item.prompt:item.answer,states.get(item.id).retention,states.get(item.id).reviews,quizDueLabel(states.get(item.id))]));
       if(key===quizDeckKey)return;
       quizDeckKey=key;
@@ -2207,7 +2211,7 @@ london|ロンドン（地名）
         slot.replaceChildren(img);img.src=src;
       }else if(card.illustration){
         const [x,y,alt,sheet]=card.illustration;
-        const imageClass=['recall-a','recall-b','recall-reactions'].includes(sheet)?' '+sheet:'';
+        const imageClass=['recall-a','recall-b','recall-reactions','recall-listening'].includes(sheet)?' '+sheet:'';
         slot.innerHTML=`<div class="quiz-visual quiz-illustration${imageClass}" role="img" aria-label="${escapeHtml(alt)}" style="background-position:${x}% ${y}%"></div>`;
       }else{
         slot.textContent='画像が未登録です。';
@@ -2227,7 +2231,7 @@ london|ロンドン（地名）
         const left=states.get(a.id),right=states.get(b.id);
         return (left.due||'').localeCompare(right.due||'')||left.retention-right.retention||a.position-b.position;
       });
-      const recall=$('quizMode').value==='recall';
+      const recall=isRecallQuizMode($('quizMode').value);
       const weak=recall?due.filter(item=>{const state=states.get(item.id);return state.reviews&&state.retention<75}):[];
       const pool=weak.length?weak:due;
       const item=due.find(card=>card.id===quizCurrentId)||(recall?pool[Math.floor(Math.random()*pool.length)]:due[0]);
@@ -2268,7 +2272,7 @@ london|ロンドン（地名）
       quizEditingId=item?.id||'';
       const card=item?quizCardContent(item):{};
       quizEditingMode=item?card.mode:$('quizMode').value;
-      const recall=quizEditingMode==='recall';
+      const recall=isRecallQuizMode(quizEditingMode);
       $('quizEditorTitle').textContent=item?'クイズカード編集':'クイズカード追加';
       $('quizPromptField').hidden=!recall;$('quizPrompt').required=recall;
       $('quizPrompt').value=recall?item?.prompt||'':'';
@@ -2286,7 +2290,7 @@ london|ロンドン（地名）
     }
     async function copyQuizAiRequest(){
       const word=clean($('quizWord').value)||'【覚えたい単語・フレーズをここに入力】';
-      const recall=quizEditingMode==='recall';
+      const recall=isRecallQuizMode(quizEditingMode);
       const prompt=clean($('quizPrompt').value);
       const shape=recall?'{"word":"会話に出てくる英語表現","prompt":"出題用の日本語訳","example":"A: 英語のセリフ\\nB: 英語のセリフ","imageUrl":""}':'{"word":"英語の表現","example":"英語の例文","imageUrl":""}';
       const task=recall?'場面の始まりから終わりまで自然な短い英会話を書いてください。提示済みの会話があれば変更せず使い、word には会話内の学習対象をそのまま入れてください。複数の対象は | で区切ります。':'自然な短い英語の例文を1つ書いてください。';
@@ -2303,13 +2307,13 @@ london|ロンドン（地名）
         const data=JSON.parse(fenced?fenced[1]:content);
         const word=typeof data?.word==='string'?clean(data.word):'',example=typeof data?.example==='string'?clean(data.example):'';
         const inputUrl=clean(data?.imageUrl),url=safeQuizImageUrl(inputUrl);
-        const recall=quizEditingMode==='recall',prompt=typeof data?.prompt==='string'?clean(data.prompt):clean($('quizPrompt').value);
+        const recall=isRecallQuizMode(quizEditingMode),prompt=typeof data?.prompt==='string'?clean(data.prompt):clean($('quizPrompt').value);
         if(!word||word.length>150||!example||example.length>$('quizExample').maxLength||inputUrl&&(!url||url.length>2048)||recall&&(!prompt||prompt.length>500))throw new Error('Malformed quiz card');
         if(recall)$('quizPrompt').value=prompt;
         $('quizWord').value=word;$('quizExample').value=example;
         if(url)$('quizImageUrl').value=url;
         status.textContent=url?'入力欄に取り込みました。内容を確認して保存してください。':'入力欄に取り込みました。生成した画像は画像欄で添付できます。';
-      }catch{status.textContent=`有効なJSONを貼り付けてください。${quizEditingMode==='recall'?'word、prompt、example が必要です。':'word と example が必要です。'}画像URLはHTTPSのみ対応します。`}
+      }catch{status.textContent=`有効なJSONを貼り付けてください。${isRecallQuizMode(quizEditingMode)?'word、prompt、example が必要です。':'word と example が必要です。'}画像URLはHTTPSのみ対応します。`}
     }
     async function saveQuizCard(event){
       event.preventDefault();
@@ -2317,7 +2321,7 @@ london|ロンドン（地名）
       const word=clean($('quizWord').value),example=clean($('quizExample').value),inputUrl=clean($('quizImageUrl').value);
       const url=safeQuizImageUrl(inputUrl),file=$('quizImageFile').files?.[0],status=$('quizEditorStatus');
       if(!word||!example){status.textContent='英語表現と例文を入力してください。';return}
-      const recall=quizEditingMode==='recall',prompt=clean($('quizPrompt').value);
+      const recall=isRecallQuizMode(quizEditingMode),prompt=clean($('quizPrompt').value);
       if(recall&&!prompt){status.textContent='出題する日本語を入力してください。';return}
       if(inputUrl&&!url){status.textContent='画像URLはHTTPSで入力してください。';return}
       if(file&&!/^image\/(jpeg|png|webp|gif)$/.test(file.type)){status.textContent='JPEG、PNG、WebP、GIFを選択してください。';return}
@@ -2334,7 +2338,7 @@ london|ロンドン（地名）
           status.textContent='画像ファイルを添付するか、画像URLを入力してください。';return;
         }
         if(scope!==getStorageKey())throw new Error('同期先が変わりました。もう一度保存してください。');
-        const content={example,...(recall?{mode:'recall',focus}:{}),...(file?{}:url?{imageUrl:url}:prior.imageId?{imageId:prior.imageId}:{})};
+        const content={example,...(recall?{mode:quizEditingMode,focus}:{}),...(file?{}:url?{imageUrl:url}:prior.imageId?{imageId:prior.imageId}:{})};
         upsertLocalItem({...existing,id,kind:'quiz',prompt:recall?prompt:existing?.prompt||word,answer:word,en:JSON.stringify(content),tags,position:existing?.position??Date.now()});
         if($('quizTagFilter').value&&!tags.includes($('quizTagFilter').value))$('quizTagFilter').value='';
         if(!existing){quizCurrentId=id;quizRevealed=false}
@@ -2577,7 +2581,7 @@ london|ロンドン（地名）
           stopSpeech();speak(event.target.closest('#quizSpeakExample')?quizCardContent(item).example:item.answer,'en-US');return;
         }
         const grade=event.target.closest('[data-quiz-grade]')?.dataset.quizGrade;
-        const grades=$('quizMode').value==='recall'?RECALL_GRADES:QUIZ_GRADES;
+        const grades=isRecallQuizMode($('quizMode').value)?RECALL_GRADES:QUIZ_GRADES;
         if(quizRevealed&&grades.some(([value])=>value===grade)){
           stopSpeech();
           const next=calculateQuizSrs(readSrs(item.id),grade);
@@ -2643,7 +2647,7 @@ london|ロンドン（地名）
     function saveLearningSettings(){localStorage.setItem(SPEAKING_MODE_STORAGE_KEY,$('speakingMode').value);localStorage.setItem(SPEAKING_REPEAT_STORAGE_KEY,$('repeatCount').value);localStorage.setItem(SPEAKING_RATE_STORAGE_KEY,$('speakingRate').value);localStorage.setItem(VOICE_PREF_STORAGE_KEY,$('voicePreference').value);localStorage.setItem(KEEP_AWAKE_STORAGE_KEY,$('keepAwakeToggle').checked?'1':'0')}
     function loadLearningSettings(){const mode=localStorage.getItem(SPEAKING_MODE_STORAGE_KEY)||'ja-en';if([...$('speakingMode').options].some(o=>o.value===mode))$('speakingMode').value=mode;const rep=localStorage.getItem(SPEAKING_REPEAT_STORAGE_KEY)||'1';$('repeatCount').value=rep;const rate=localStorage.getItem(SPEAKING_RATE_STORAGE_KEY)||'0.92';$('speakingRate').value=rate;const voice=localStorage.getItem(VOICE_PREF_STORAGE_KEY)||'default';$('voicePreference').value=voice;$('keepAwakeToggle').checked=localStorage.getItem(KEEP_AWAKE_STORAGE_KEY)==='1';$('reviewDailyLimit').value=localStorage.getItem(DAILY_LIMIT_STORAGE_KEY)||'20'}
 
-    function init(){loadSyncConfig();loadUserTags();loadLocalItems();if(!isSupabaseConfigured()){seedBuiltinPodcastPacks();seedAllPodcastMemos()}loadLearningSettings();$('quizMode').value=localStorage.getItem(QUIZ_MODE_STORAGE_KEY)==='vocab'?'vocab':'recall';if(localStorage.getItem(DRAWER_COLLAPSED_STORAGE_KEY)==='1'&&!isCompactLayout())document.body.classList.add('drawer-collapsed');bindEvents();renderAll();setSyncStatus(isSupabaseConfigured()?'同期待機中':'ローカル保存中（Supabase未設定）',!isSupabaseConfigured());if(isSupabaseConfigured())syncWithCloud('startup');syncTimer=setInterval(()=>syncWithCloud('auto'),SYNC_INTERVAL_MS);if(canUseSpeech()){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch{}}}
+    function init(){loadSyncConfig();loadUserTags();loadLocalItems();if(!isSupabaseConfigured()){seedBuiltinPodcastPacks();seedAllPodcastMemos()}loadLearningSettings();const quizMode=localStorage.getItem(QUIZ_MODE_STORAGE_KEY);$('quizMode').value=['vocab','listening'].includes(quizMode)?quizMode:'recall';if(localStorage.getItem(DRAWER_COLLAPSED_STORAGE_KEY)==='1'&&!isCompactLayout())document.body.classList.add('drawer-collapsed');bindEvents();renderAll();setSyncStatus(isSupabaseConfigured()?'同期待機中':'ローカル保存中（Supabase未設定）',!isSupabaseConfigured());if(isSupabaseConfigured())syncWithCloud('startup');syncTimer=setInterval(()=>syncWithCloud('auto'),SYNC_INTERVAL_MS);if(canUseSpeech()){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch{}}}
     init();
   })();
   </script>
