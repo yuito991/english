@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#f7f8fc">
   <title>1秒スピーキング｜周期復習</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/app-icon-192.png">
+  <script src="pwa.js" defer></script>
   <style>
     :root{
       color-scheme:light;
@@ -238,7 +242,7 @@
       </section>
 
       <section id="settings" class="page">
-        <div class="page-head"><div><h1>同期・設定</h1><p>現在のSupabase方式を維持しています。既存の追加フレーズも同じ保存先から読み込みます。</p></div><div class="page-actions"><span id="syncStatus" class="pill">同期準備中</span><button id="syncNowButton" class="secondary">今すぐ同期</button></div></div>
+        <div class="page-head"><div><h1>同期・設定</h1><p>現在のSupabase方式を維持しています。既存の追加フレーズも同じ保存先から読み込みます。</p></div><div class="page-actions"><span id="syncStatus" class="pill">同期準備中</span><button id="syncNowButton" class="secondary">今すぐ同期</button><button id="installAppButton" class="secondary" type="button" hidden>アプリをインストール</button></div></div>
         <div class="grid two-col">
           <div class="panel"><div class="section-title"><h2>Supabase同期</h2></div><div class="sync-note">既存の <code>osaru_items</code> テーブルをそのまま使用します。新しい復習履歴とまとめメモも、既存カラムだけを使う互換形式で保存するため、テーブル変更は不要です。</div><div class="form-grid" style="margin-top:12px"><div class="field"><label for="supabaseUrlInput">Supabase Project URL</label><input id="supabaseUrlInput" type="url" placeholder="https://xxxx.supabase.co"></div><div class="field"><label for="supabaseAnonKeyInput">Supabase anon public key</label><input id="supabaseAnonKeyInput" type="password" placeholder="eyJ..."><span class="hint">service role key は入力しないでください。</span></div><div class="field"><label for="syncKeyInput">SYNC_KEY</label><input id="syncKeyInput" placeholder="english-my-private-sync-2026"></div><div class="row"><button id="saveSyncSettingsButton" class="primary">同期設定を保存</button><button id="clearSyncSettingsButton" class="danger">同期設定を消去</button></div><div id="syncSettingsMessage" class="feedback"></div></div></div>
           <div class="panel"><div class="section-title"><h2>学習設定</h2></div><div class="form-grid"><label class="toggle"><input id="keepAwakeToggle" type="checkbox"> 再生中に画面を閉じにくくする</label><div class="field"><label for="reviewDailyLimit">1日に表示する復習数の目安</label><select id="reviewDailyLimit"><option>10</option><option selected>20</option><option>30</option><option>50</option><option value="9999">制限なし</option></select></div><div class="row"><button id="resetReviewButton" class="danger">復習履歴をリセット</button></div><span class="hint">フレーズ自体は削除されません。定着率と次回復習日のみ初期化します。</span></div></div>

@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "1秒スピーキング",
+  "short_name": "1秒スピーキング",
+  "description": "瞬間英作文、イメージ想起クイズ、ポッドキャストで英語を学習するアプリ。",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f8fc",
+  "theme_color": "#f7f8fc",
+  "icons": [
+    { "src": "assets/app-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
