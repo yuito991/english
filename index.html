@@ -55,6 +55,7 @@
     .quiz-illustration.recall-a{background-image:url(assets/imagery-recall-a.jpg)}.quiz-illustration.recall-b{background-image:url(assets/imagery-recall-b.jpg)}
     .quiz-illustration.recall-reactions{background-image:url(assets/imagery-recall-reactions.jpg);background-size:400% 400%}
     .quiz-illustration.recall-listening{background-image:url(assets/listening-recall-scenes.jpg);background-size:400% 400%}
+    .quiz-illustration.recall-weekly-2026-12-07{background-image:url(assets/weekly-review-2026-12-07-scenes.jpg);background-size:400% 300%}
     .quiz-word.recall{font-size:25px;white-space:pre-wrap;margin:14px 0}.quiz-dialogue{max-width:520px;margin:0 auto;text-align:left}.quiz-dialogue strong{font-weight:900;color:var(--primary2)}
     .quiz-card .review-actions.recall{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}.quiz-card .review-actions.recall [data-quiz-grade=good]{color:var(--good);background:var(--goodbg)}.quiz-card .review-actions.recall [data-quiz-grade=again]{color:var(--bad);background:var(--badbg)}
     @media(max-width:560px){.quiz-word.recall{font-size:21px}.quiz-card .review-actions.recall button{font-size:12px}.quiz-card .quiz-dialogue .quiz-example{margin:6px 0}}
@@ -328,6 +329,7 @@
   <script src="assets/job-australia-listening.js"></script>
   <script src="assets/imagery-recall-cards.js?v=reactions"></script>
   <script src="assets/listening-recall-cards.js"></script>
+  <script src="assets/weekly-review-2026-12-07.js"></script>
   <script>
   (()=>{
     'use strict';
@@ -372,6 +374,7 @@
     const RECALL_GRADES=[['good','思い出せた'],['hard','少し迷った'],['again','思い出せなかった']];
     const RECALL_QUIZZES=typeof IMAGERY_RECALL_CARDS==='undefined'?[]:IMAGERY_RECALL_CARDS;
     const LISTENING_QUIZZES=typeof LISTENING_RECALL_CARDS==='undefined'?[]:LISTENING_RECALL_CARDS;
+    const WEEKLY_REVIEW_CARDS=typeof WEEKLY_REVIEW_DEC_07_CARDS==='undefined'?[]:WEEKLY_REVIEW_DEC_07_CARDS;
     const PODCAST_MEMO_TEMPLATE_VERSION='podcast-word-chunks-v2';
     const A2_LESSON=typeof A2_LISTENING_LESSON==='undefined'?null:A2_LISTENING_LESSON;
     const B1_CAFE_LESSON=typeof B1_CAFE_LISTENING_LESSON==='undefined'?null:B1_CAFE_LISTENING_LESSON;
@@ -379,7 +382,8 @@
     const IDIOM_PRACTICE=typeof IDIOM_PRACTICE_LESSON==='undefined'?null:IDIOM_PRACTICE_LESSON;
     const SITUATIONAL_LESSON=typeof SITUATIONAL_DIALOGUES_LESSON==='undefined'?null:SITUATIONAL_DIALOGUES_LESSON;
     const JOB_AUSTRALIA_LESSON=typeof JOB_AUSTRALIA_LISTENING_LESSON==='undefined'?null:JOB_AUSTRALIA_LISTENING_LESSON;
-    const LISTENING_LESSONS=[A2_LESSON,B1_CAFE_LESSON,IDIOM_LESSON,IDIOM_PRACTICE,SITUATIONAL_LESSON,JOB_AUSTRALIA_LESSON].filter(Boolean);
+    const WEEKLY_REVIEW_LESSON=typeof WEEKLY_REVIEW_DEC_07_LESSON==='undefined'?null:WEEKLY_REVIEW_DEC_07_LESSON;
+    const LISTENING_LESSONS=[A2_LESSON,B1_CAFE_LESSON,IDIOM_LESSON,IDIOM_PRACTICE,SITUATIONAL_LESSON,JOB_AUSTRALIA_LESSON,WEEKLY_REVIEW_LESSON].filter(Boolean);
     const KEVIN_PODCAST_ID='builtin-podcast-kevin-japan-parents';
     const KEVIN_TRANSLATIONS=`
 ［英語以外の音声］ポッドキャストへようこそ。みなさん、こんにちは。よし、これを取り上げよう。
@@ -2154,7 +2158,7 @@ london|ロンドン（地名）
     function setSyncStatus(msg,warn=false){const el=$('syncStatus');el.textContent=msg;el.className='pill'+(warn?' bad':'')}
 
     function rebuildLearningData(){
-      const sentenceMap=new Map(INITIAL_SENTENCES.map(x=>[x.id,{...x}]));const quizMap=new Map([...INITIAL_QUIZZES,...RECALL_QUIZZES,...LISTENING_QUIZZES].map(x=>[x.id,{...x}]));
+      const sentenceMap=new Map(INITIAL_SENTENCES.map(x=>[x.id,{...x}]));const quizMap=new Map([...INITIAL_QUIZZES,...RECALL_QUIZZES,...LISTENING_QUIZZES,...WEEKLY_REVIEW_CARDS].map(x=>[x.id,{...x}]));
       customItems.filter(x=>!x.deleted_at&&!isMetaItem(x)).sort((a,b)=>a.position-b.position).forEach(item=>{
         if(item.kind==='sentence'&&item.ja&&item.en)sentenceMap.set(item.id,{...(sentenceMap.get(item.id)||{}),...item});
         if(item.kind==='quiz'&&item.answer)quizMap.set(item.id,{...quizMap.get(item.id),...item});
@@ -2271,7 +2275,7 @@ london|ロンドン（地名）
         slot.replaceChildren(img);img.src=src;
       }else if(card.illustration){
         const [x,y,alt,sheet]=card.illustration;
-        const imageClass=['recall-a','recall-b','recall-reactions','recall-listening'].includes(sheet)?' '+sheet:'';
+        const imageClass=['recall-a','recall-b','recall-reactions','recall-listening','recall-weekly-2026-12-07'].includes(sheet)?' '+sheet:'';
         slot.innerHTML=`<div class="quiz-visual quiz-illustration${imageClass}" role="img" aria-label="${escapeHtml(alt)}" style="background-position:${x}% ${y}%"></div>`;
       }else{
         slot.textContent='画像が未登録です。';
