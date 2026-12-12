@@ -30,7 +30,11 @@
     .brand strong{display:block;font-size:15px}.brand span{display:block;color:var(--muted);font-size:11px;margin-top:2px}
     .nav{display:grid;gap:5px}.nav-button{width:100%;min-height:46px;border:0;border-radius:12px;background:transparent;color:#475467;text-align:left;padding:10px 12px;font-weight:800;display:flex;align-items:center;gap:10px}
     .nav-button:hover{background:#f4f6fb}.nav-button.active{background:var(--soft);color:var(--primary2)}.nav-icon{width:24px;text-align:center;font-size:18px}
-    .drawer-foot{margin-top:auto;border-top:1px solid var(--line);padding:14px 8px 2px;color:var(--muted);font-size:12px;line-height:1.6}
+    .drawer{overflow:auto;overscroll-behavior:contain;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}.drawer .brand,.drawer nav{flex:none}
+    .drawer-tools{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:auto;padding:8px 0}.drawer-tools button{min-height:36px;font-size:12px}
+    .drawer-foot{border-top:1px solid var(--line);padding:10px 8px 2px;color:var(--muted);font-size:12px;line-height:1.6}
+    .drawer-nav-item{display:grid;min-width:0}.drawer-reordering .drawer-nav-item{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px}.drawer-reordering .nav-button{padding:7px 5px;gap:4px;overflow-wrap:anywhere}.drawer-reordering .nav-icon{flex:none;width:18px}
+    .order-buttons{display:flex;align-items:center;gap:3px}.order-buttons button{width:34px;height:38px;min-height:38px;padding:0;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--text)}.order-buttons button:not(:disabled):hover{background:var(--soft)}
     .topbar{display:none}.scrim{display:none}
     .main{margin-left:var(--drawer);min-height:100dvh;transition:margin-left .2s ease}.content{width:min(1120px,100%);margin:0 auto;padding:28px 30px 120px}body.drawer-collapsed .drawer{transform:translateX(-102%)}body.drawer-collapsed .main{margin-left:0}body.drawer-collapsed .playbar{left:0}body.drawer-collapsed .drawer-reopen{display:grid}
     .page{display:none}.page.active{display:block}.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}.page-head h1{font-size:clamp(24px,3vw,34px);line-height:1.25;margin:0}.page-head p{margin:7px 0 0;color:var(--muted);line-height:1.65}.page-actions{display:flex;flex-wrap:wrap;gap:8px}
@@ -60,7 +64,12 @@
     .quiz-card .review-actions.recall{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}.quiz-card .review-actions.recall [data-quiz-grade=good]{color:var(--good);background:var(--goodbg)}.quiz-card .review-actions.recall [data-quiz-grade=again]{color:var(--bad);background:var(--badbg)}
     @media(max-width:560px){.quiz-word.recall{font-size:21px}.quiz-card .review-actions.recall button{font-size:12px}.quiz-card .quiz-dialogue .quiz-example{margin:6px 0}}
     .note-card{border:1px solid var(--line);border-radius:13px;padding:13px;background:#fff}.note-card h3{margin:0 0 7px;font-size:16px}.note-card p{white-space:pre-wrap;margin:0;color:#475467;line-height:1.65}.note-links{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}.note-actions{display:flex;gap:6px;justify-content:flex-end;margin-top:8px}.note-actions button{min-height:34px;padding:6px 9px;font-size:12px}
-    .podcast-start{display:grid;grid-template-columns:auto minmax(280px,1fr);gap:12px;align-items:start;margin-bottom:14px;padding:13px;border:1px solid var(--line);border-radius:14px;background:#fbfcff;min-width:0;max-width:100%}.podcast-start .field{max-width:720px;min-width:0}.podcast-new-card{display:grid;align-content:center;gap:3px;min-width:170px}.podcast-new-card span{font-size:11px;color:var(--muted)}.podcast-picker{display:grid;gap:6px;max-height:240px;overflow:auto;padding:2px}.podcast-option{display:grid;grid-template-columns:18px minmax(0,1fr);gap:9px;align-items:center;width:100%;min-height:48px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text);text-align:left;cursor:pointer}.podcast-option:hover{border-color:#9eb2f7;background:#f8faff}.podcast-option.active{border-color:#6f8cff;background:#eef3ff;box-shadow:0 0 0 2px rgba(49,94,251,.08)}.podcast-option-bullet{width:11px;height:11px;border:2px solid #98a2b3;border-radius:50%;background:#fff}.podcast-option.active .podcast-option-bullet{border:3px solid var(--primary)}.podcast-option-copy{display:grid;gap:2px;min-width:0}.podcast-option-copy strong{font-size:13px;line-height:1.4;overflow-wrap:anywhere}.podcast-option-copy small{font-size:11px;color:var(--muted)}
+    .podcast-start{display:grid;gap:8px;margin-bottom:14px;padding:12px 13px;border:1px solid var(--line);border-radius:8px;background:#fbfcff;min-width:0}
+    .podcast-library-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.podcast-library-head h2{font-size:16px;margin:0}
+    .podcast-library-tools{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px}.podcast-library-tools select{width:auto}
+    .podcast-order-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+    .podcast-start,.podcast-workspace{scroll-margin-top:12px}
+    .podcast-picker{display:grid;gap:6px;max-height:310px;overflow:auto;padding:2px;overscroll-behavior:contain}.podcast-option{display:grid;grid-template-columns:18px minmax(0,1fr);gap:9px;align-items:center;width:100%;min-height:48px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text);text-align:left;cursor:pointer}.podcast-option:hover{border-color:#9eb2f7;background:#f8faff}.podcast-option.active{border-color:#6f8cff;background:#eef3ff;box-shadow:0 0 0 2px rgba(49,94,251,.08)}.podcast-option-bullet{width:11px;height:11px;border:2px solid #98a2b3;border-radius:50%;background:#fff}.podcast-option.active .podcast-option-bullet{border:3px solid var(--primary)}.podcast-option-copy{display:grid;gap:2px;min-width:0}.podcast-option-copy strong{font-size:13px;line-height:1.4;overflow-wrap:anywhere}.podcast-option-copy small{font-size:11px;color:var(--muted)}
     .podcast-setup{border:1px solid var(--line);border-radius:14px;background:#fbfcff;overflow:hidden}.podcast-setup>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px;padding:12px 14px;cursor:pointer;background:#fbfcff;user-select:none}.podcast-setup>summary::-webkit-details-marker{display:none}.podcast-setup>summary:hover{background:#f6f8fc}.podcast-setup[open]>summary{border-bottom:1px solid var(--line);background:#fff}.podcast-setup-copy{display:grid;gap:3px;min-width:0}.podcast-setup-copy strong{font-size:16px;color:var(--text);line-height:1.45}.podcast-setup-copy>span{font-size:12px;color:var(--muted);line-height:1.45}.podcast-setup-toggle{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;min-width:68px;justify-content:flex-end;color:var(--primary2);font-size:12px;font-weight:900}.podcast-setup-toggle::before{content:"開く"}.podcast-setup-toggle::after{content:"⌄";display:inline-block;font-size:17px;line-height:1;transition:transform .18s ease}.podcast-setup[open] .podcast-setup-toggle::before{content:"閉じる"}.podcast-setup[open] .podcast-setup-toggle::after{transform:rotate(180deg)}.podcast-setup-body{padding:14px}.podcast-toolbar{display:grid;grid-template-columns:minmax(220px,1.2fr) minmax(220px,1fr);gap:9px;align-items:end}.podcast-import{margin-top:12px;padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--panel2)}.podcast-import textarea{min-height:120px}.podcast-workspace{margin-top:14px;min-width:0;max-width:100%}.podcast-pane{min-width:0;max-width:100%;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}.transcript-pane{width:min(900px,100%);margin:0 auto}.podcast-pane-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 13px;border-bottom:1px solid var(--line);background:#fbfcff;min-width:0}.podcast-pane-head h3{margin:0;font-size:15px;min-width:0;overflow-wrap:anywhere}.podcast-pane-head span{font-size:12px;color:var(--muted);flex:0 0 auto}.podcast-pane-heading{display:flex;align-items:center;gap:9px;min-width:0;max-width:100%}.podcast-pane-tools{padding:10px 12px;border-bottom:1px solid var(--line)}.transcript-list,.podcast-memo-list{display:grid;gap:8px;padding:10px;scrollbar-gutter:stable;min-width:0}.transcript-list{max-height:none;overflow:visible}.podcast-memo-list{padding:12px}.transcript-sentence{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:9px;align-items:start;width:100%;max-width:100%;min-width:0;padding:10px;border:1px solid var(--line);border-radius:11px;background:#fff}.transcript-sentence.memoed{border-color:#b9c9ff;background:#f8faff;cursor:pointer}.transcript-sentence.memoed:hover{border-color:#6f8cff;background:#f1f5ff}.transcript-number{width:30px;height:30px;border-radius:9px;background:#f0f3f8;color:#667085;display:grid;place-items:center;font-size:11px;font-weight:900}.transcript-text{line-height:1.65;color:#344054;overflow-wrap:anywhere;word-break:normal;min-width:0;max-width:100%}.transcript-en{color:#000;font-weight:800;line-height:1.7;max-width:100%;overflow-wrap:anywhere}.transcript-translation{margin-top:5px;max-width:100%}.transcript-translation summary{width:max-content;max-width:100%;cursor:pointer;color:var(--primary2);font-size:12px;font-weight:850;list-style:none;padding:3px 0}.transcript-translation summary::-webkit-details-marker{display:none}.transcript-translation summary::before{content:"＋";display:inline-block;width:17px}.transcript-translation[open] summary::before{content:"−"}.translation-hide{display:none}.transcript-translation[open] .translation-show{display:none}.transcript-translation[open] .translation-hide{display:inline}.transcript-ja{color:#344054;line-height:1.7;margin-top:4px;padding:7px 9px;border-left:3px solid #b9c9ff;background:#f4f7ff;border-radius:0 7px 7px 0;white-space:pre-wrap;overflow-wrap:anywhere}.transcript-ja:empty{display:none}.transcript-add{min-height:34px;padding:6px 9px;font-size:12px}.memo-scrim{position:fixed;inset:0;z-index:69;background:rgba(17,24,39,.32);opacity:0;pointer-events:none;transition:opacity .2s}.podcast-memo-drawer{position:fixed;inset:0 0 0 auto;width:min(440px,100vw);z-index:70;border:0;border-left:1px solid var(--line);border-radius:0;box-shadow:-18px 0 44px rgba(20,31,54,.16);transform:translateX(102%);transition:transform .22s ease;overflow-y:auto;overscroll-behavior:contain}.podcast-memo-open .memo-scrim{opacity:1;pointer-events:auto}.podcast-memo-open .podcast-memo-drawer{transform:none}.memo-drawer-head{position:sticky;top:0;z-index:2}.memo-drawer-close{width:38px;height:38px;padding:0;font-size:20px}.podcast-memo-form{padding:12px;border-bottom:1px solid var(--line);background:#fff}.selected-phrase-box{min-height:76px;background:#fbfcff}.podcast-memo-form #podcastMemoBody{min-height:180px;overflow-y:hidden}.podcast-memo-card{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}.podcast-memo-card.focused{border-color:#6f8cff;box-shadow:0 0 0 3px rgba(49,94,251,.1)}.podcast-memo-card .memo-index{font-size:11px;color:var(--muted);font-weight:900}.podcast-memo-card .memo-phrase{font-size:16px;font-weight:900;line-height:1.6;margin-top:5px;color:#000}.podcast-memo-card .memo-translation{font-size:14px;line-height:1.7;margin-top:5px;color:#475467;white-space:pre-wrap}.podcast-memo-card .memo-body{white-space:pre-wrap;line-height:1.65;color:#475467;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}.podcast-memo-card .note-actions{margin-top:9px}.file-note{font-size:11px;color:var(--muted);line-height:1.5}.legacy-notes{margin-top:14px}.legacy-notes summary{cursor:pointer;font-weight:850;padding:12px 2px}.transcript-empty{padding:28px 14px;text-align:center;color:var(--muted);line-height:1.7;overflow-wrap:anywhere}
     .sync-note{padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:#fbfcff;color:var(--muted);font-size:12px;line-height:1.6}.divider{height:1px;background:var(--line);margin:16px 0}.subhead{font-size:15px;margin:0 0 10px}
     .image-upload{display:grid;gap:9px;padding:12px;border:1px dashed #cbd5e1;border-radius:13px;background:#fbfcff}.image-upload input[type="file"]{padding:9px;background:#fff}.image-preview{display:none;position:relative;width:min(420px,100%);border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#eef2f7}.image-preview.show{display:block}.image-preview img{display:block;width:100%;max-height:300px;object-fit:contain;background:#f8fafc}.image-preview-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;background:#fff;border-top:1px solid var(--line)}.image-preview-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--muted);font-weight:750}.image-preview-bar button{min-height:34px;padding:6px 9px;font-size:12px}
@@ -73,10 +82,13 @@
       :root{--drawer:280px}.drawer{transform:translateX(-102%);box-shadow:0 0 36px rgba(20,31,54,.18)}body.drawer-open .drawer{transform:none}.drawer-reopen{display:none!important}.scrim{display:block;position:fixed;inset:0;background:rgba(17,24,39,.34);z-index:55;opacity:0;pointer-events:none;transition:opacity .2s}body.drawer-open .scrim{opacity:1;pointer-events:auto}.main,body.drawer-collapsed .main{margin-left:0}.topbar{height:var(--topbar);position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(247,248,252,.92);border-bottom:1px solid rgba(226,231,240,.85);backdrop-filter:blur(12px)}.menu-btn{width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:20px}.topbar-title{font-weight:900}.content{padding:18px 14px 128px}.playbar{left:0}.playbar-inner{padding:7px 8px calc(7px + env(safe-area-inset-bottom));grid-template-columns:minmax(75px,1fr) repeat(4,minmax(0,1fr))}.playbar button{min-width:0;padding:7px 4px;font-size:12px}.page-head{display:block}.page-actions{margin-top:12px}.settings-grid{grid-template-columns:1fr 1fr}.review-actions{grid-template-columns:1fr 1fr}.phrase-item{grid-template-columns:1fr}.phrase-side{grid-template-columns:1fr auto;align-items:center}.phrase-buttons{justify-content:flex-start}.current-actions .grade-group{margin-left:0;width:100%}.searchbar{grid-template-columns:1fr}.form-grid.cols2{grid-template-columns:1fr}}
     @media(max-width:560px){:root{--topbar:52px;--radius:12px}.topbar{padding:5px 8px;gap:7px}.menu-btn{width:40px;height:40px;border-radius:10px}.topbar-title{font-size:14px}.content{padding:10px 8px 116px}.page-head{margin-bottom:10px}.page-head h1{font-size:20px}.page-head p{font-size:12px;line-height:1.5;margin-top:4px}.page-actions{margin-top:8px}.panel{padding:11px}.card{padding:11px}.primary,.secondary,.ghost,.danger,.success{min-height:38px;padding:7px 10px}.stats{grid-template-columns:1fr 1fr;gap:6px}.stat{padding:10px;border-radius:11px}.stat-value{font-size:22px;margin-top:4px}.stat-sub{font-size:10px}.grid{gap:9px}.three-col{grid-template-columns:1fr}.settings-grid{grid-template-columns:1fr}.review-card{padding:12px 10px;min-height:230px;gap:10px}.review-ja{font-size:21px;line-height:1.45}.review-en{font-size:19px;line-height:1.45}.review-actions{grid-template-columns:1fr 1fr}.speaking-box{padding:14px 11px;min-height:240px;margin-top:9px}.speaking-ja{font-size:21px;line-height:1.45}.speaking-en{font-size:19px;line-height:1.45}.current-actions>button{flex:1 1 100px}.phrase-item{padding:9px}.phrase-side{display:block}.phrase-side .retention{margin-bottom:7px}.manager-row{grid-template-columns:1fr;padding:8px}.manager-actions{justify-content:flex-start}.playbar-inner{padding-top:5px;gap:4px}.playbar button{min-height:38px;font-size:11px}.podcast-start{padding:9px;gap:8px;margin-bottom:9px}.podcast-workspace{margin-top:9px}.podcast-pane{border-radius:11px}.podcast-pane-head{padding:9px 10px}.podcast-pane-tools{padding:7px 8px}.transcript-list{gap:6px;padding:6px}.transcript-sentence{padding:8px;gap:7px;border-radius:9px}.transcript-en{font-size:14px;line-height:1.55}.transcript-number{width:26px;height:26px;border-radius:7px;font-size:10px}.transcript-translation summary{font-size:11px}.transcript-ja{font-size:13px;line-height:1.55;padding:6px 7px}.podcast-memo-card{padding:9px}.podcast-memo-card .memo-phrase{font-size:14px}.podcast-memo-card .memo-translation,.podcast-memo-card .memo-body{font-size:13px}.podcast-memo-form{padding:9px}}
 
-    @media(max-width:900px){.podcast-start{grid-template-columns:1fr}.podcast-new-card{min-width:0}.podcast-toolbar{grid-template-columns:1fr 1fr}}
+    @media(max-width:900px){.podcast-toolbar{grid-template-columns:1fr 1fr}}
+    @media(max-width:860px){.podcast-start,.podcast-workspace{scroll-margin-top:calc(var(--topbar) + 8px)}}
+    @media(max-width:480px){.podcast-library-tools{grid-template-columns:minmax(0,1fr) auto}.podcast-library-tools input{grid-column:1/-1}}
     @media(max-width:620px){.podcast-setup>summary{align-items:flex-start;padding:11px 12px}.podcast-setup-copy>span{font-size:11px}.podcast-setup-toggle{min-width:54px}.podcast-setup-body{padding:11px}.podcast-toolbar{grid-template-columns:1fr}.podcast-picker{max-height:210px}.podcast-option{min-height:44px;padding:7px 8px}.transcript-sentence{grid-template-columns:30px minmax(0,1fr)}.transcript-add{grid-column:2;justify-self:start}.podcast-pane-head{align-items:flex-start}.transcript-pane .podcast-pane-head{flex-direction:column}.podcast-memo-drawer{width:100vw}.podcast-memo-list{padding-bottom:32px}}
     .podcast-listening{position:sticky;top:0;z-index:5;width:min(900px,100%);margin:0 auto 10px;padding:8px 10px;background:var(--panel);border:1px solid var(--line);border-radius:8px}.podcast-listening audio{display:block;width:100%;height:40px}.listening-options{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:4px;font-size:12px;color:var(--muted)}.listening-options label{display:inline-flex;align-items:center;gap:5px}.listening-options select{width:auto;min-height:30px;padding:3px 6px}.listening-status{margin-left:auto}.listening-actions{display:flex;flex-wrap:wrap;gap:5px}.transcript-sentence[data-listening-cue]{scroll-margin-top:105px}.transcript-sentence[data-listening-cue][aria-current]{border-color:var(--good);background:var(--goodbg)}
     .listening-options label{white-space:nowrap}.listening-options input[type=checkbox]{width:auto;min-height:0;margin:0;accent-color:var(--primary)}
+    #podcastBackToPicker{min-height:32px;padding:4px 8px;font-size:12px}.podcast-audio-options{display:flex;flex:1;flex-wrap:wrap;align-items:center;gap:4px 9px}
     .dialogue-meta{display:flex;flex-wrap:wrap;gap:2px 9px;margin-bottom:5px;font-size:12px;color:var(--muted)}.dialogue-meta strong,.transcript-source{color:var(--primary2)}.dialogue-lines{white-space:pre-line;font-weight:650}.transcript-source{display:inline-block;margin:0 0 7px;font-size:12px}
     .transcript-sentence[data-listening-cue].memoed{cursor:auto}
     @media(max-width:860px){.podcast-listening{top:var(--topbar)}.transcript-sentence[data-listening-cue]{scroll-margin-top:calc(var(--topbar) + 112px)}}
@@ -88,7 +100,7 @@
   <div id="scrim" class="scrim"></div>
   <aside class="drawer" id="drawer" aria-label="メインメニュー">
     <div class="brand"><div class="brand-mark">1s</div><div class="brand-copy"><strong>1秒スピーキング</strong><span>Spaced Review Edition</span></div><button id="drawerCloseButton" class="drawer-close" type="button" aria-label="メニューを閉じる">×</button></div>
-    <nav class="nav">
+    <nav class="nav" id="drawerNavigation" aria-label="学習メニュー">
       <button class="nav-button active" data-page="home"><span class="nav-icon">⌂</span>今日の復習</button>
       <button class="nav-button" data-page="speaking"><span class="nav-icon">▶</span>1秒スピーキング</button>
       <button class="nav-button" data-page="quiz"><span class="nav-icon">✓</span>単語クイズ</button>
@@ -98,6 +110,7 @@
       <button class="nav-button" data-page="add"><span class="nav-icon">＋</span>フレーズ追加</button>
       <button class="nav-button" data-page="settings"><span class="nav-icon">⚙</span>同期・設定</button>
     </nav>
+    <div class="drawer-tools"><button id="drawerOrderButton" class="ghost" type="button" aria-pressed="false">メニューを並べ替え</button><button id="drawerOrderReset" class="ghost" type="button" hidden>初期順に戻す</button></div>
     <div class="drawer-foot">復習間隔は自己評価と定着率の目安から自動調整します。弱いフレーズほど早く、安定したフレーズほど間隔を広げます。</div>
   </aside>
   <button id="drawerReopenButton" class="drawer-reopen" type="button" aria-label="メニューを開く">☰</button>
@@ -235,9 +248,14 @@
       <section id="podcast" class="page">
         <div class="page-head"><div><h1>ポッドキャスト学習ノート</h1><p>スクリプトを中央で読み、必要なときだけ右側のメモを開けます。</p></div><div class="page-actions"><button id="podcastMemoOpenButton" class="ghost" type="button">メモを開く <span id="podcastMemoButtonCount">0</span></button></div></div>
         <div class="panel">
-          <div class="podcast-start">
-            <div class="podcast-new-card"><button id="newPodcastButton" class="primary" type="button">＋ 新規作成</button><span>新しい文字起こしを追加</span></div>
-            <div class="field"><label>保存済みスクリプト</label><div id="podcastPicker" class="podcast-picker" role="listbox" aria-label="保存済みスクリプト"></div></div>
+          <div class="podcast-start" id="podcastLibrary">
+            <div class="podcast-library-head"><h2 id="podcastLibraryTitle" tabindex="-1">教材一覧</h2><button id="newPodcastButton" class="primary" type="button">＋ 新規作成</button></div>
+            <div class="podcast-library-tools">
+              <input id="podcastTitleSearch" type="search" placeholder="タイトルで検索" aria-label="教材をタイトルで検索">
+              <select id="podcastSort" aria-label="教材の並び順"><option value="newest">新着順</option><option value="oldest">古い順</option><option value="title">名前順</option><option value="manual">手動順</option></select>
+              <button id="podcastOrderButton" class="ghost" type="button" aria-pressed="false">並べ替える</button>
+            </div>
+            <div id="podcastPicker" class="podcast-picker" role="listbox" aria-label="保存済みスクリプト"></div>
           </div>
 
           <details id="podcastImportDetails" class="podcast-setup">
@@ -260,17 +278,20 @@
             </div>
           </details>
 
-          <div class="podcast-workspace">
-            <div id="podcastListening" class="podcast-listening" hidden>
-              <audio id="podcastAudio" controls preload="metadata" aria-label="英語リスニング音声"></audio>
+          <div class="podcast-workspace" id="podcastWorkspace">
+            <div id="podcastReaderBar" class="podcast-listening" hidden>
+              <div id="podcastListening" hidden><audio id="podcastAudio" controls preload="metadata" aria-label="英語リスニング音声"></audio></div>
               <div class="listening-options">
-                <label>速度 <select id="podcastAudioRate"><option value="0.75">0.75×</option><option value="0.85">0.85×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.25">1.25×</option></select></label>
-                <label><input id="podcastAudioFollow" type="checkbox" checked> 自動スクロール</label>
-                <span id="podcastAudioStatus" class="listening-status" role="status">米国英語・合成音声</span>
+                <button id="podcastBackToPicker" class="ghost" type="button">↑ 教材一覧</button>
+                <div class="podcast-audio-options" id="podcastAudioOptions" hidden>
+                  <label>速度 <select id="podcastAudioRate"><option value="0.75">0.75×</option><option value="0.85">0.85×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.25">1.25×</option></select></label>
+                  <label><input id="podcastAudioFollow" type="checkbox" checked> 自動スクロール</label>
+                  <span id="podcastAudioStatus" class="listening-status" role="status">米国英語・合成音声</span>
+                </div>
               </div>
             </div>
             <section class="podcast-pane transcript-pane" aria-label="文字起こし一覧">
-              <div class="podcast-pane-head"><div class="podcast-pane-heading"><h3 id="activePodcastTitle">スクリプト</h3><span id="transcriptCount">0セット</span></div><button id="podcastMemoPaneButton" class="ghost" type="button">メモを見る</button></div>
+              <div class="podcast-pane-head"><div class="podcast-pane-heading"><h3 id="activePodcastTitle" tabindex="-1">スクリプト</h3><span id="transcriptCount">0セット</span></div><button id="podcastMemoPaneButton" class="ghost" type="button">メモを見る</button></div>
               <div class="podcast-pane-tools"><a id="podcastTranscriptSource" class="transcript-source" target="_blank" rel="noopener noreferrer" hidden>元の動画を開く</a><input id="transcriptSearch" type="search" placeholder="文字起こし内を検索"></div>
               <div id="transcriptSentenceList" class="transcript-list"><div class="transcript-empty">文字起こしを添付または貼り付けると、英語＋和訳のセットで表示されます。</div></div>
             </section>
@@ -352,7 +373,9 @@
     const DAILY_LIMIT_STORAGE_KEY='english_review_daily_limit_v2';
     const QUIZ_MODE_STORAGE_KEY='english_quiz_mode_v1';
     const ACTIVE_PODCAST_STORAGE_KEY='english_active_podcast_v1';
+    const PODCAST_ORDER_STORAGE_KEY='english_podcast_order_v1';
     const DRAWER_COLLAPSED_STORAGE_KEY='english_drawer_collapsed_v1';
+    const DRAWER_ORDER_STORAGE_KEY='english_drawer_order_v1';
     const SYNC_INTERVAL_MS=10000;
     const MATERIAL_PREFIX='教材:';
     const THEME_PREFIX='テーマ:';
@@ -1923,7 +1946,7 @@ london|ロンドン（地名）
     function isMetaItem(item){return Boolean(item&&item.kind==='quiz'&&(item.ja===META_SRS_MARKER||item.ja===META_NOTE_MARKER||item.ja===META_TRANSCRIPT_MARKER))}
     function parseNoteRow(row){try{const data=JSON.parse(row.en||'{}');return {...data,title:clean(data.title),body:clean(data.body),links:Array.isArray(data.links)?data.links:[],sourceText:clean(data.sourceText||data.title),translation:clean(data.translation),podcastId:clean(data.podcastId),templateVersion:clean(data.templateVersion)}}catch{return {title:'',body:'',links:[],sourceText:'',translation:'',podcastId:'',templateVersion:''}}}
     function normalizeTranscriptEntry(entry){if(typeof entry==='string')return {number:'',en:clean(entry),ja:''};return {number:clean(entry?.number),en:clean(entry?.en),ja:clean(entry?.ja)}}
-    function parseTranscriptRow(row){try{const data=JSON.parse(row.en||'{}');let entries=Array.isArray(data.entries)?data.entries.map(normalizeTranscriptEntry).filter(x=>x.en||x.ja):[];if(!entries.length&&Array.isArray(data.sentences))entries=data.sentences.map(normalizeTranscriptEntry).filter(x=>x.en||x.ja);return {title:clean(data.title||row.prompt),raw:clean(data.raw),formatted:clean(data.formatted),entries}}catch{return {title:clean(row?.prompt),raw:'',formatted:'',entries:[]}}}
+    function parseTranscriptRow(row){try{const data=JSON.parse(row.en||'{}');let entries=Array.isArray(data.entries)?data.entries.map(normalizeTranscriptEntry).filter(x=>x.en||x.ja):[];if(!entries.length&&Array.isArray(data.sentences))entries=data.sentences.map(normalizeTranscriptEntry).filter(x=>x.en||x.ja);return {title:clean(data.title||row.prompt),raw:clean(data.raw),formatted:clean(data.formatted),addedAt:clean(data.addedAt),entries}}catch{return {title:clean(row?.prompt),raw:'',formatted:'',entries:[]}}}
     function isReservedTag(t){return t.startsWith(MATERIAL_PREFIX)||t.startsWith(THEME_PREFIX)}
     function regularTags(item){return (item.tags||[]).filter(t=>!isReservedTag(t))}
     function getMaterial(item){const t=(item.tags||[]).find(x=>x.startsWith(MATERIAL_PREFIX));return t?clean(t.slice(MATERIAL_PREFIX.length)):'未分類'}
@@ -2083,7 +2106,7 @@ london|ロンドン（地名）
         const sourceEntries=pack.entries||parseBuiltinPodcastSource(pack.source),podcastId=`${pack.id}-${scope}`,entries=sourceEntries.map(({n,e,j})=>({number:n,en:e,ja:j})),formatted=formatTranscriptEntries(entries);
         if(pack.id===KEVIN_PODCAST_ID&&fillKevinTranslations(customItems.find(row=>row.id===podcastId),entries))changed=true;
         if(pack===IDIOM_LESSON&&updateSavedIdiomLesson(customItems.find(row=>row.id===podcastId),pack))changed=true;
-        const transcriptRow={id:podcastId,kind:'quiz',ja:META_TRANSCRIPT_MARKER,en:JSON.stringify({title:pack.title,raw:formatted,formatted,entries}),prompt:pack.title,answer:'transcript',choices:[],position:400000+packIndex,updated_at:updatedAt,dirty:true};
+        const transcriptRow={id:podcastId,kind:'quiz',ja:META_TRANSCRIPT_MARKER,en:JSON.stringify({title:pack.title,raw:formatted,formatted,entries,addedAt:builtinPodcastDates[pack.id]||pack.publishedAt||nowIso()}),prompt:pack.title,answer:'transcript',choices:[],position:400000+packIndex,updated_at:updatedAt,dirty:true};
         if(!existingIds.has(transcriptRow.id)){customItems.push(normalizeItem(transcriptRow));existingIds.add(transcriptRow.id);changed=true}
         sourceEntries.forEach((entry,index)=>{
           const id=`${pack.id}-memo-${entry.n}-${scope}`;
@@ -2466,26 +2489,103 @@ london|ロンドン（地名）
     }
     function formatTranscriptEntries(entries){return (entries||[]).map(({en,ja})=>[clean(en),clean(ja)].filter(Boolean).join('\n')).filter(Boolean).join('\n\n')}
     function formatTranscriptText(raw){return formatTranscriptEntries(splitTranscriptIntoEntries(raw))}
+    const podcastSortModes=new Set(['newest','oldest','title','manual']);
+    const podcastTitleCollator=new Intl.Collator('ja',{numeric:true,sensitivity:'base'});
+    const builtinPodcastDates={
+      'builtin-podcast-section-4-full-effort':'2026-09-16T09:25:20+09:00',
+      'builtin-podcast-section-5-janet-dance':'2026-09-19T17:09:27+09:00',
+      'builtin-podcast-kevin-japan-parents':'2026-11-16T17:14:37+09:00',
+      'builtin-podcast-a2-good-language-learner':'2026-11-16T18:53:54+09:00',
+      'builtin-podcast-b1-cafe-weekend':'2026-11-18T15:26:41+09:00',
+      'builtin-podcast-idiom-dialogues':'2026-11-24T13:42:27+09:00',
+      'builtin-podcast-idiom-practice':'2026-11-25T15:29:37+09:00',
+      'builtin-podcast-situational-dialogues':'2026-12-02T09:24:06+09:00',
+      'builtin-podcast-job-australia':'2026-12-12T11:03:35+09:00',
+      'builtin-podcast-weekly-review-2026-12-07':'2026-12-12T16:58:32+09:00',
+    };
+    let podcastOrderKey='',podcastSortMode='newest',podcastManualOrder=[],podcastReordering=false,podcastPickerMarkup;
+    function loadPodcastOrder(){
+      const key=`${PODCAST_ORDER_STORAGE_KEY}_${stableScopeSuffix()}`;
+      if(key===podcastOrderKey)return;
+      podcastOrderKey=key;
+      const saved=readUiPreference(key)||{};
+      podcastSortMode=podcastSortModes.has(saved.mode)?saved.mode:'newest';
+      podcastManualOrder=Array.isArray(saved.order)?saved.order:[];
+      podcastReordering=false;
+    }
+    function savePodcastOrder(){localStorage.setItem(podcastOrderKey,JSON.stringify({mode:podcastSortMode,order:podcastManualOrder}))}
+    function orderedPodcastCards(rows){
+      const suffix=`-${stableScopeSuffix()}`;
+      const cards=rows.map(row=>{
+        const data=parseTranscriptRow(row),lesson=podcastListeningLesson(row);
+        const builtinId=row.id.endsWith(suffix)?row.id.slice(0,-suffix.length):'';
+        const addedAt=Date.parse(builtinPodcastDates[builtinId]||data.addedAt)||(row.position>=946684800000?row.position:Date.parse(row.updated_at)||0);
+        return {row,data,lesson,addedAt,title:podcastDisplayTitle(data.title||row.prompt||'名称未設定',lesson)};
+      }).sort((a,b)=>b.addedAt-a.addedAt||b.row.position-a.row.position);
+      if(podcastSortMode==='oldest')return cards.reverse();
+      if(podcastSortMode==='title')return cards.sort((a,b)=>podcastTitleCollator.compare(a.title,b.title));
+      if(podcastSortMode!=='manual')return cards;
+      const byId=new Map(cards.map(card=>[card.row.id,card]));
+      return mergeUiOrder(podcastManualOrder,[...byId.keys()]).map(id=>byId.get(id));
+    }
     function renderPodcastSelector(){
+      loadPodcastOrder();
       const rows=transcriptItems(),remembered=localStorage.getItem(ACTIVE_PODCAST_STORAGE_KEY)||'';
       if(!activePodcastId&&rows.some(x=>x.id===remembered))activePodcastId=remembered;
       if(activePodcastId&&!rows.some(x=>x.id===activePodcastId)){activePodcastId='';localStorage.removeItem(ACTIVE_PODCAST_STORAGE_KEY)}
-      $('podcastPicker').innerHTML=rows.length?rows.map(row=>{
-        const data=parseTranscriptRow(row),selected=row.id===activePodcastId,lesson=podcastListeningLesson(row);
-        const title=podcastDisplayTitle(data.title||row.prompt||'名称未設定',lesson);
+      const picker=$('podcastPicker'),query=podcastReordering?'':clean($('podcastTitleSearch').value).toLocaleLowerCase('ja');
+      const cards=orderedPodcastCards(rows).filter(card=>!query||card.title.toLocaleLowerCase('ja').includes(query));
+      $('podcastTitleSearch').disabled=podcastReordering;
+      $('podcastSort').value=podcastSortMode;
+      $('podcastSort').disabled=podcastReordering;
+      $('podcastOrderButton').textContent=podcastReordering?'完了':'並べ替える';
+      $('podcastOrderButton').setAttribute('aria-pressed',String(podcastReordering));
+      $('podcastOrderButton').disabled=rows.length<2&&!podcastReordering;
+      picker.setAttribute('role',podcastReordering?'group':'listbox');
+      const markup=cards.length?cards.map(({row,data,lesson,title},index)=>{
+        const selected=row.id===activePodcastId;
         const unit=lesson?.gapSeconds?'問':lesson?.audioProvider?'場面':'セット';
         const audioStatus=lesson?.audio?' · 音声付き':lesson?.audioProvider?' · 音声未追加':'';
-        return `<button class="podcast-option${selected?' active':''}" type="button" data-id="${escapeHtml(row.id)}" role="option" aria-selected="${selected?'true':'false'}"><span class="podcast-option-bullet" aria-hidden="true"></span><span class="podcast-option-copy"><strong>${escapeHtml(title)}</strong><small>${data.entries.length}${unit}${audioStatus}</small></span></button>`;
-      }).join(''):'<div class="transcript-empty">保存済みスクリプトはありません。</div>';
+        const copy=`<span class="podcast-option-copy"><strong>${escapeHtml(title)}</strong><small>${data.entries.length}${unit}${audioStatus}</small></span>`;
+        if(podcastReordering)return `<div class="podcast-order-row">${copy}<span class="order-buttons">${orderButtonsMarkup(row.id,title,index,cards.length)}</span></div>`;
+        return `<button class="podcast-option${selected?' active':''}" type="button" data-id="${escapeHtml(row.id)}" role="option" aria-selected="${selected}"><span class="podcast-option-bullet" aria-hidden="true"></span>${copy}</button>`;
+      }).join(''):`<div class="transcript-empty">${query?'一致する教材がありません。':'保存済みスクリプトはありません。'}</div>`;
+      if(markup!==podcastPickerMarkup){const top=picker.scrollTop;picker.innerHTML=markup;picker.scrollTop=top;podcastPickerMarkup=markup}
       $('deletePodcastButton').disabled=!activePodcastId;
       $('podcastEditorHeading').textContent=activePodcastId?'スクリプトを編集':'新規スクリプトを作成';
     }
+    function togglePodcastOrdering(){
+      loadPodcastOrder();
+      if(!podcastReordering){
+        if(!podcastManualOrder.length)podcastManualOrder=orderedPodcastCards(transcriptItems()).map(card=>card.row.id);
+        podcastSortMode='manual';
+        $('podcastTitleSearch').value='';
+      }
+      podcastReordering=!podcastReordering;
+      savePodcastOrder();renderPodcastSelector();
+    }
+    function movePodcast(id,direction){
+      const order=orderedPodcastCards(transcriptItems()).map(card=>card.row.id);
+      if(!moveUiItem(order,id,direction))return;
+      podcastManualOrder=order;savePodcastOrder();renderPodcastSelector();focusOrderButton($('podcastPicker'),id,direction);
+    }
+    function scrollWithinPodcast(targetId,focusId){
+      $(focusId).focus({preventScroll:true});
+      $(targetId).scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    }
     function resetPodcastEditor(){activePodcastId='';selectedPodcastMemoId='';localStorage.removeItem(ACTIVE_PODCAST_STORAGE_KEY);$('podcastTitleInput').value='';$('podcastFileInput').value='';$('transcriptInput').value='';$('transcriptSearch').value='';$('podcastImportDetails').open=true;closePodcastMemoDrawer();clearPodcastMemoForm();renderPodcastWorkspace();$('podcastTitleInput').focus()}
-    function loadPodcastIntoEditor(id){if(!id)return;activePodcastId=id;selectedPodcastMemoId='';localStorage.setItem(ACTIVE_PODCAST_STORAGE_KEY,id);const row=currentTranscriptRow(),data=row?parseTranscriptRow(row):{title:'',formatted:''};$('podcastTitleInput').value=data.title||'';$('transcriptInput').value=data.formatted||formatTranscriptEntries(data.entries)||data.raw||'';$('transcriptSearch').value='';$('podcastImportDetails').open=false;clearPodcastMemoForm();renderPodcastWorkspace()}
+    function loadPodcastIntoEditor(id){
+      const row=transcriptItems().find(item=>item.id===id);if(!row)return;
+      activePodcastId=id;selectedPodcastMemoId='';podcastFollowSuspended=false;
+      localStorage.setItem(ACTIVE_PODCAST_STORAGE_KEY,id);
+      $('transcriptSearch').value='';$('podcastImportDetails').open=false;
+      closePodcastMemoDrawer();clearPodcastMemoForm();renderPodcastWorkspace();
+      scrollWithinPodcast('podcastWorkspace','activePodcastTitle');
+    }
     function openPodcastMemoDrawer(noteId=''){selectedPodcastMemoId=noteId||'';renderPodcastMemos();document.body.classList.add('podcast-memo-open');$('podcastMemoDrawer').setAttribute('aria-hidden','false');if(noteId)requestAnimationFrame(()=>$('podcastMemoList').querySelector(`[data-id="${CSS.escape(noteId)}"]`)?.scrollIntoView({block:'center'}))}
     function closePodcastMemoDrawer(){document.body.classList.remove('podcast-memo-open');$('podcastMemoDrawer').setAttribute('aria-hidden','true')}
     function transcriptEntryKey(entry){return `${clean(entry?.en)}\n${clean(entry?.ja)}`}
-    let activeListeningLesson=null,activeListeningCue=null;
+    let activeListeningLesson=null,activeListeningCue=null,podcastFollowSuspended=false;
     function podcastListeningLesson(row){
       if(!row)return null;
       const scope=stableScopeSuffix();
@@ -2511,6 +2611,8 @@ london|ロンドン（地名）
       source.hidden=!sourceUrl;
       if(sourceUrl)source.href=sourceUrl;else source.removeAttribute('href');
       panel.hidden=!src;
+      $('podcastAudioOptions').hidden=!src;
+      $('podcastReaderBar').hidden=!row;
       if((audio.getAttribute('src')||'')===src)return;
       audio.pause();activeListeningCue=null;
       if(src)audio.setAttribute('src',src);else audio.removeAttribute('src');
@@ -2537,11 +2639,12 @@ london|ロンドン（地名）
       if(next===null)return;
       const row=list.querySelector(`[data-listening-cue="${next}"]`);
       row?.setAttribute('aria-current','true');
-      if(changed&&row&&!audio.paused&&$('podcastAudioFollow').checked&&$('podcast').classList.contains('active')&&!document.body.classList.contains('podcast-memo-open'))row.scrollIntoView({block:'nearest',behavior:'instant'});
+      if(changed&&row&&!audio.paused&&!podcastFollowSuspended&&$('podcastAudioFollow').checked&&$('podcast').classList.contains('active')&&!document.body.classList.contains('podcast-memo-open'))row.scrollIntoView({block:'nearest',behavior:'instant'});
     }
     function playListeningCue(index){
       const entry=activeListeningLesson?.entries[index];
       if(!entry)return;
+      podcastFollowSuspended=false;
       const audio=$('podcastAudio');
       try{audio.currentTime=entry.start;audio.play().catch(error=>{if(error.name!=='AbortError')$('podcastAudioStatus').textContent='音声を再生できません。プレーヤーから再試行してください。'});}
       catch{$('podcastAudioStatus').textContent='音声の位置を変更できません。プレーヤーから再試行してください。';}
@@ -2593,7 +2696,8 @@ london|ロンドン（地名）
       const title=clean($('podcastTitleInput').value)||'名称未設定のポッドキャスト',source=$('transcriptInput').value,entries=splitTranscriptIntoEntries(source);
       if(!entries.length){$('transcriptStatus').textContent='文字起こし本文を入力してください。';return}
       const formatted=formatTranscriptEntries(entries),existing=currentTranscriptRow(),id=existing?.id||makeId('meta-transcript');activePodcastId=id;localStorage.setItem(ACTIVE_PODCAST_STORAGE_KEY,id);$('transcriptInput').value=formatted;
-      upsertLocalItem({...(existing||{}),id,kind:'quiz',ja:META_TRANSCRIPT_MARKER,en:JSON.stringify({title,raw:cleanTranscriptSource(source),formatted,entries}),prompt:title,answer:'transcript',choices:[],position:existing?.position||Date.now()});
+      const addedAt=existing?parseTranscriptRow(existing).addedAt||'':nowIso();
+      upsertLocalItem({...(existing||{}),id,kind:'quiz',ja:META_TRANSCRIPT_MARKER,en:JSON.stringify({title,raw:cleanTranscriptSource(source),formatted,entries,addedAt}),prompt:title,answer:'transcript',choices:[],position:existing?.position||Date.now()});
       seedAllPodcastMemos();
       $('transcriptStatus').textContent=`${entries.length}セットに自動整形して保存しました。`;renderPodcastWorkspace();$('podcastImportDetails').open=false;if(!auto)showToast('英語＋和訳をセットで保存しました');
     }
@@ -2620,12 +2724,68 @@ london|ロンドン（地名）
 
     function renderAll(){rebuildLearningData();updateFilters();refreshSpeakingQueue();renderSpeakingList();renderStats();buildReviewQueue(true);renderHomeReview();renderQuiz();renderLibrary();renderPodcastWorkspace();renderItemManager();renderPlaybarVisibility()}
     function renderPlaybarVisibility(){$('playbar').hidden=!$('speaking').classList.contains('active')}
+    function readUiPreference(key){try{return JSON.parse(localStorage.getItem(key)||'null')}catch{return null}}
+    function mergeUiOrder(saved,ids){const remaining=new Set(ids);return [...(Array.isArray(saved)?saved:[]).filter(id=>remaining.delete(id)),...remaining]}
+    function moveUiItem(order,id,direction){
+      const index=order.indexOf(id),to=index+direction;
+      if(index<0||to<0||to>=order.length||Math.abs(direction)!==1)return false;
+      [order[index],order[to]]=[order[to],order[index]];return true;
+    }
+    function orderButtonsMarkup(id,title,index,count){
+      return [[-1,'↑','上',index===0],[1,'↓','下',index===count-1]].map(([direction,arrow,word,disabled])=>{
+        const label=escapeHtml(`${title}を${word}へ移動`);
+        return `<button type="button" data-order-id="${escapeHtml(id)}" data-order-step="${direction}" title="${label}" aria-label="${label}"${disabled?' disabled':''}>${arrow}</button>`;
+      }).join('');
+    }
+    function focusOrderButton(root,id,direction){
+      const buttons=[...root.querySelectorAll(`button[data-order-id="${CSS.escape(id)}"]:not(:disabled)`)];
+      (buttons.find(button=>Number(button.dataset.orderStep)===direction)||buttons[0])?.focus();
+    }
+    const drawerItems=new Map();
+    let drawerMenuOrder=[],drawerReordering=false;
+    function renderDrawerOrder(){
+      const nav=$('drawerNavigation'),toggle=$('drawerOrderButton');
+      nav.classList.toggle('drawer-reordering',drawerReordering);
+      toggle.textContent=drawerReordering?'完了':'メニューを並べ替え';
+      toggle.setAttribute('aria-pressed',String(drawerReordering));
+      $('drawerOrderReset').hidden=!drawerReordering;
+      drawerMenuOrder.forEach((id,index)=>{
+        const {row,label,controls}=drawerItems.get(id);
+        controls.hidden=!drawerReordering;
+        controls.innerHTML=drawerReordering?orderButtonsMarkup(id,label,index,drawerMenuOrder.length):'';
+        nav.append(row);
+      });
+    }
+    function initDrawerOrder(){
+      const nav=$('drawerNavigation');
+      [...nav.querySelectorAll('.nav-button')].forEach(button=>{
+        const row=document.createElement('div'),controls=document.createElement('span');
+        const label=[...button.childNodes].filter(node=>node.nodeType===Node.TEXT_NODE).map(node=>node.textContent).join('').trim();
+        row.className='drawer-nav-item';controls.className='order-buttons';
+        row.append(button,controls);
+        drawerItems.set(button.dataset.page,{row,label,controls});
+      });
+      drawerMenuOrder=mergeUiOrder(readUiPreference(DRAWER_ORDER_STORAGE_KEY),[...drawerItems.keys()]);
+      renderDrawerOrder();
+      $('drawerOrderButton').addEventListener('click',()=>{drawerReordering=!drawerReordering;renderDrawerOrder()});
+      $('drawerOrderReset').addEventListener('click',()=>{
+        drawerMenuOrder=[...drawerItems.keys()];localStorage.removeItem(DRAWER_ORDER_STORAGE_KEY);renderDrawerOrder();
+      });
+      nav.addEventListener('click',event=>{
+        const button=event.target.closest('button[data-order-id]');if(!button||!drawerReordering)return;
+        const id=button.dataset.orderId,direction=Number(button.dataset.orderStep);
+        if(!moveUiItem(drawerMenuOrder,id,direction))return;
+        localStorage.setItem(DRAWER_ORDER_STORAGE_KEY,JSON.stringify(drawerMenuOrder));
+        renderDrawerOrder();focusOrderButton(nav,id,direction);
+      });
+    }
     function isCompactLayout(){return window.matchMedia('(max-width:860px)').matches}
     function openMainDrawer(){if(isCompactLayout())document.body.classList.add('drawer-open');else{document.body.classList.remove('drawer-collapsed');localStorage.setItem(DRAWER_COLLAPSED_STORAGE_KEY,'0')}}
     function closeMainDrawer(){if(isCompactLayout())document.body.classList.remove('drawer-open');else{document.body.classList.add('drawer-collapsed');localStorage.setItem(DRAWER_COLLAPSED_STORAGE_KEY,'1')}}
     function switchPage(id){stopSpeech();document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav-button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));$('mobileTitle').textContent=document.querySelector(`.nav-button[data-page="${id}"]`)?.textContent.trim()||'1秒スピーキング';document.body.classList.remove('drawer-open');if(id!=='podcast'){$('podcastAudio').pause();closePodcastMemoDrawer()}renderPlaybarVisibility();if(id==='speaking'){refreshSpeakingQueue();renderSpeakingList()}if(id==='home'){buildReviewQueue(true);renderStats();renderHomeReview()}if(id==='quiz')renderQuiz();if(id==='library')renderLibrary();if(id==='podcast')renderPodcastWorkspace();document.dispatchEvent(new CustomEvent('study-page-change',{detail:id}));window.scrollTo({top:0})}
 
     function bindEvents(){
+      initDrawerOrder();
       $('menuButton').addEventListener('click',openMainDrawer);$('drawerReopenButton').addEventListener('click',openMainDrawer);$('drawerCloseButton').addEventListener('click',closeMainDrawer);$('scrim').addEventListener('click',closeMainDrawer);document.querySelectorAll('.nav-button').forEach(b=>b.addEventListener('click',()=>switchPage(b.dataset.page)));
       $('barPlayButton').addEventListener('click',()=>{if(!isPlaying)playCurrentPhrase(true)});$('barStopButton').addEventListener('click',()=>{stopSpeech();releaseWakeLock()});$('previousPhraseButton').addEventListener('click',()=>moveSpeaking(-1));$('nextPhraseButton').addEventListener('click',()=>moveSpeaking(1));
       ['speakingTagFilter','dueOnlyToggle'].forEach(id=>$(id).addEventListener('change',()=>{stopSpeech();refreshSpeakingQueue();renderSpeakingList()}));['speakingMode','repeatCount','speakingRate','voicePreference'].forEach(id=>$(id).addEventListener('change',saveLearningSettings));
@@ -2670,7 +2830,23 @@ london|ロンドン（地名）
         }
       });
       ['librarySearch','materialFilter','themeFilter','libraryTagFilter'].forEach(id=>$(id).addEventListener(id==='librarySearch'?'input':'change',renderLibrary));$('libraryGroups').addEventListener('click',e=>{const sp=e.target.closest('.library-speak');if(sp){const p=sentencePairs.find(x=>x.id===sp.dataset.id);if(p)speak(p.en,'en-US');return}const ed=e.target.closest('.library-edit');if(ed)editSentence(ed.dataset.id)});
-      $('podcastPicker').addEventListener('click',e=>{const option=e.target.closest('.podcast-option');if(option)loadPodcastIntoEditor(option.dataset.id)});
+      $('podcastTitleSearch').addEventListener('input',()=>{$('podcastPicker').scrollTop=0;renderPodcastSelector()});
+      $('podcastSort').addEventListener('change',event=>{
+        podcastSortMode=event.target.value;savePodcastOrder();$('podcastPicker').scrollTop=0;renderPodcastSelector();
+      });
+      $('podcastOrderButton').addEventListener('click',togglePodcastOrdering);
+      $('podcastBackToPicker').addEventListener('click',()=>{podcastFollowSuspended=true;scrollWithinPodcast('podcastLibrary','podcastLibraryTitle')});
+      $('podcastPicker').addEventListener('click',e=>{
+        const option=e.target.closest('.podcast-option');if(option){loadPodcastIntoEditor(option.dataset.id);return}
+        const order=e.target.closest('button[data-order-id]');if(order&&podcastReordering)movePodcast(order.dataset.orderId,Number(order.dataset.orderStep));
+      });
+      $('podcastPicker').addEventListener('keydown',event=>{
+        const keys=['ArrowDown','ArrowUp','Home','End'];
+        if(!keys.includes(event.key)||!event.target.matches('.podcast-option'))return;
+        const options=[...event.currentTarget.querySelectorAll('.podcast-option')],index=options.indexOf(event.target);
+        const to=event.key==='Home'?0:event.key==='End'?options.length-1:index+(event.key==='ArrowDown'?1:-1);
+        event.preventDefault();options[Math.max(0,Math.min(options.length-1,to))]?.focus();
+      });
       $('newPodcastButton').addEventListener('click',resetPodcastEditor);
       $('podcastMemoOpenButton').addEventListener('click',()=>openPodcastMemoDrawer());$('podcastMemoPaneButton').addEventListener('click',()=>openPodcastMemoDrawer());$('podcastMemoCloseButton').addEventListener('click',closePodcastMemoDrawer);$('podcastMemoScrim').addEventListener('click',closePodcastMemoDrawer);
       $('formatTranscriptButton').addEventListener('click',()=>saveTranscriptFromInput(false));
@@ -2679,10 +2855,11 @@ london|ロンドン（地名）
       $('transcriptSearch').addEventListener('input',renderTranscriptSentences);
       const podcastAudio=$('podcastAudio');
       ['timeupdate','seeking','play','pause','ended'].forEach(event=>podcastAudio.addEventListener(event,()=>updateListeningHighlight()));
-      podcastAudio.addEventListener('play',stopSpeech);
+      podcastAudio.addEventListener('play',()=>{podcastFollowSuspended=false;stopSpeech()});
       podcastAudio.addEventListener('playing',renderPodcastAudioLabel);
       podcastAudio.addEventListener('error',()=>{if(!$('podcastListening').hidden)$('podcastAudioStatus').textContent='音声を読み込めません。接続を確認してください。'});
       $('podcastAudioRate').addEventListener('change',()=>{podcastAudio.defaultPlaybackRate=podcastAudio.playbackRate=Number($('podcastAudioRate').value)});
+      $('podcastAudioFollow').addEventListener('change',()=>{podcastFollowSuspended=false});
       $('transcriptSentenceList').addEventListener('toggle',e=>{const details=e.target;if(!details.matches('.transcript-translation')||!e.currentTarget.contains(details))return;const podcastId=details.dataset.podcastId,key=details.dataset.translationKey;if(!podcastId||!key)return;let openTranslations=openTranscriptTranslations.get(podcastId);if(!openTranslations){openTranslations=new Set();openTranscriptTranslations.set(podcastId,openTranslations)}if(details.open)openTranslations.add(key);else openTranslations.delete(key)},true);
       $('transcriptSentenceList').addEventListener('click',e=>{if(e.target.closest('.transcript-translation'))return;const seek=e.target.closest('.listening-seek');if(seek){playListeningCue(Number(seek.dataset.cue));return}const btn=e.target.closest('.transcript-add');if(btn){selectTranscriptSentence(Number(btn.dataset.index));return}const row=e.target.closest('.transcript-sentence[data-memo-id]');if(row)editPodcastMemo(row.dataset.memoId)});
       $('transcriptSentenceList').addEventListener('keydown',e=>{if(e.target.closest('.transcript-translation')||e.key!=='Enter'&&e.key!==' ')return;const row=e.target.closest('.transcript-sentence[data-memo-id]');if(row){e.preventDefault();editPodcastMemo(row.dataset.memoId)}});
