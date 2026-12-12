@@ -1,0 +1,40 @@
+const JOB_AUSTRALIA_LISTENING_LESSON = {
+  id: 'builtin-podcast-job-australia',
+  title: '就職とオーストラリア留学',
+  audio: 'assets/job-australia-listening.mp3',
+  audioLabel: '英語・合成音声',
+  entries: [
+    {
+      n: 1,
+      setting: '就職が決まったことを友人に伝える',
+      target: "got a job at a tech company / I'm starting next month.",
+      e: "A: What have you been up to lately?\nB: I got a job at a tech company! I'm starting next month.\nA: Oh, congratulations!",
+      j: 'A: 最近どうしてた？\nB: IT企業に就職が決まったんだ！来月から働き始めるよ。\nA: わあ、おめでとう！',
+      start: 0,
+    },
+    {
+      n: 2,
+      setting: '異文化を経験する目的を話す',
+      target: 'broaden my perspective / by experiencing different cultures',
+      e: 'I want to broaden my perspective by experiencing different cultures.',
+      j: 'いろんな文化を経験して視野を広げたいんだ。',
+      start: 9.28,
+    },
+    {
+      n: 3,
+      setting: '英語に囲まれた初めての体験を話す',
+      target: "It's my first time hearing / everywhere I go",
+      e: "It's my first time hearing English everywhere I go.",
+      j: 'どこに行っても英語が聞こえるのは初めてなんだ。',
+      start: 14.52,
+    },
+    {
+      n: 4,
+      setting: '日本とオーストラリアの違いを話題にする',
+      target: 'talk about / differences between Japan and Australia',
+      e: 'I want to talk about differences between Japan and Australia.',
+      j: '日本とオーストラリアの違いについて話したいんだ。',
+      start: 18.56,
+    },
+  ],
+};

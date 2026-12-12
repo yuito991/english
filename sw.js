@@ -1,6 +1,6 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = `1s-speaking:${scope.pathname}:`;
-const cacheName = `${cachePrefix}v3`;
+const cacheName = `${cachePrefix}v4`;
 const indexUrl = new URL('index.html', scope);
 // Only cache the published app files. Audio, user uploads, and sync requests stay on the network.
 const assetUrls = new Set([
@@ -14,6 +14,7 @@ const assetUrls = new Set([
   'assets/idiom-dialogues.js?v=source-expanded',
   'assets/idiom-practice.js',
   'assets/situational-dialogues.js',
+  'assets/job-australia-listening.js',
   'assets/imagery-recall-cards.js?v=reactions',
   'assets/listening-recall-cards.js',
   'assets/listening-recall-scenes.jpg',
