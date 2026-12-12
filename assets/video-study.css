@@ -21,15 +21,18 @@
 .video-study-toolbar{justify-content:space-between}
 .video-study-toolbar h2{font-size:17px;margin:0}
 .video-study-toolbar .toggle{font-size:12px}
-.video-study-selection{margin:6px 0;min-height:39px}
+.video-study-selection{margin:6px 0;min-height:39px;flex-wrap:nowrap}
+.video-study-selection-actions{display:flex;gap:7px;align-items:center;min-width:0;flex:1}
+.video-study-selection button{white-space:nowrap;flex-shrink:0}
 #studySelectedText{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .video-study-cues{position:relative;max-height:65vh;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:8px;background:#fff}
 .video-study-cue{min-width:0;padding:8px 10px;border-bottom:1px solid var(--line);display:grid;gap:4px}
 .video-study-cue:last-child{border-bottom:0}
 .video-study-cue[aria-current=true]{border-left:3px solid var(--primary);padding-left:7px;background:var(--soft)}
 .video-study-cue p{margin:0;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
-.video-study-cue-actions{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.video-study-cue-actions{display:flex;flex-wrap:wrap;gap:4px;align-items:center;user-select:none;-webkit-user-select:none}
 .video-study-cue-actions button{min-height:34px;font-size:12px;padding:3px 7px}
 .video-study-cue-time{font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted);min-width:4ch}
 #studyAiPrompt{min-height:160px;font-size:14px}
 @media(max-width:860px){.video-study-grid{grid-template-columns:minmax(0,1fr);gap:12px}.video-study-cues{max-height:47dvh}}
+@media(max-width:620px){.video-study-selection-actions{position:fixed;inset:auto 8px calc(8px + env(safe-area-inset-bottom,0px)) 8px;z-index:46;padding:7px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow)}}

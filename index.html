@@ -8,9 +8,9 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/app-icon-192.png">
-  <link rel="stylesheet" href="assets/video-study.css?v=library">
+  <link rel="stylesheet" href="assets/video-study.css?v=selection">
   <script src="pwa.js" defer></script>
-  <script src="assets/video-study.js?v=library" defer></script>
+  <script src="assets/video-study.js?v=selection" defer></script>
   <style>
     :root{
       color-scheme:light;
@@ -209,7 +209,13 @@
               <h2 id="studyTranscriptTitle">スクリプト <span id="studyCueCount" class="hint"></span></h2>
               <label class="toggle"><input id="studyFollow" type="checkbox" checked> 再生位置に追従</label>
             </div>
-            <div class="video-study-selection"><button class="secondary" id="studySelection" type="button" disabled>選択した表現をAIへ</button><span id="studySelectedText" class="hint" lang="en"></span></div>
+            <div class="video-study-selection">
+              <button class="ghost" id="studyPasteExpression" type="button">貼り付けて聞く</button>
+              <div class="video-study-selection-actions" id="studySelectionActions" hidden>
+                <button class="primary" id="studySelection" type="button">AIに解説</button>
+                <span id="studySelectedText" class="hint" lang="en"></span>
+              </div>
+            </div>
             <div id="studyCues" class="video-study-cues"><p class="empty-state">時刻付き字幕（VTT / SRT）を選んでください。</p></div>
           </section>
         </div>
