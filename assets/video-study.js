@@ -2,40 +2,81 @@
   const get = id => document.getElementById(id);
   const video = get('studyVideo');
   const list = get('studyCues');
+  const libraryList = get('studyLibraryList');
   const dialog = get('studyAiDialog');
   const minimumLoop = 0.35;
   let dbPromise, sourceUrl = '', mediaName = '', cues = [], activeCue = -1;
   let start = null, end = null, looping = false, frame = 0, internalSeek = null;
   let selected = null, aiContext = '', transcriptName = '', lastSavedAt = 0;
-  let changedMedia = false, changedTranscript = false;
+  let videos = [], activeId = '', busy = true, storageReady = false, restoring = false;
+
+  const lessonKey = (id, part) => [id, part];
+  const videoRecord = (file, id = crypto.randomUUID()) => ({
+    id, name: file.name, size: file.size, modified: file.lastModified, added: Date.now(),
+  });
+
+  function migrateSingleVideo(store, catalog) {
+    const request = store.get('media');
+    request.onsuccess = () => {
+      const file = request.result;
+      if (!file) return;
+      const record = videoRecord(file, 'migrated-video');
+      catalog.put(record);
+      store.put(record.id, 'active');
+      store.put(file, lessonKey(record.id, 'media'));
+      store.delete('media');
+      for (const key of ['transcript', 'progress']) {
+        const item = store.get(key);
+        item.onsuccess = () => {
+          if (item.result && (key !== 'progress' || item.result.name === file.name)) {
+            store.put(item.result, lessonKey(record.id, key));
+          }
+          store.delete(key);
+        };
+      }
+    };
+  }
 
   function openStore() {
     return dbPromise ??= new Promise((resolve, reject) => {
-      const request = indexedDB.open('english-video-study', 1);
-      request.onupgradeneeded = () => request.result.createObjectStore('lesson');
+      const request = indexedDB.open('english-video-study', 2);
+      request.onupgradeneeded = event => {
+        const db = request.result;
+        const catalog = db.createObjectStore('videos', {keyPath: 'id'});
+        if (event.oldVersion === 0) db.createObjectStore('lesson');
+        else migrateSingleVideo(request.transaction.objectStore('lesson'), catalog);
+      };
+      request.onsuccess = () => {
+        const db = request.result;
+        db.onversionchange = () => db.close();
+        resolve(db);
+      };
+      request.onblocked = () => libraryStatus('ほかのタブで開いている英語学習サイトを閉じると、以前の教材を引き継げます。');
+      request.onerror = () => reject(request.error);
+    });
+  }
+
+  async function stored(key, storeName = 'lesson') {
+    const db = await openStore();
+    return new Promise((resolve, reject) => {
+      const store = db.transaction(storeName).objectStore(storeName);
+      const request = key == null ? store.getAll() : store.get(key);
       request.onsuccess = () => resolve(request.result);
       request.onerror = () => reject(request.error);
     });
   }
 
-  async function stored(key) {
+  async function persist(entries, {record, remove} = {}) {
     const db = await openStore();
     return new Promise((resolve, reject) => {
-      const request = db.transaction('lesson').objectStore('lesson').get(key);
-      request.onsuccess = () => resolve(request.result);
-      request.onerror = () => reject(request.error);
-    });
-  }
-
-  async function persist(entries) {
-    const db = await openStore();
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction('lesson', 'readwrite');
+      const tx = db.transaction(record || remove ? ['lesson', 'videos'] : ['lesson'], 'readwrite');
       const store = tx.objectStore('lesson');
       for (const [key, value] of entries) {
         if (value == null) store.delete(key);
         else store.put(value, key);
       }
+      if (record) tx.objectStore('videos').put(record);
+      if (remove) tx.objectStore('videos').delete(remove);
       tx.oncomplete = resolve;
       tx.onabort = () => reject(tx.error);
       tx.onerror = () => reject(tx.error);
@@ -43,7 +84,42 @@
   }
 
   const status = message => { get('studyMediaStatus').textContent = message; };
-  const storageError = () => status('この端末に保存できませんでした。閉じるまでは使用できます。');
+  const libraryStatus = message => { get('studyLibraryStatus').textContent = message; };
+  const storageError = error => libraryStatus(error?.name === 'QuotaExceededError'
+    ? '端末の空き容量が不足しています。使わない動画を外してからお試しください。'
+    : '端末内の動画を読み込み・保存できませんでした。ブラウザのサイトデータ設定を確認してください。');
+
+  function renderLibrary() {
+    const children = videos.map(({id, name}) => {
+      const row = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button'; button.dataset.videoId = id; button.textContent = name;
+      button.disabled = busy;
+      if (id === activeId) button.setAttribute('aria-current', 'true');
+      row.append(button);
+      return row;
+    });
+    libraryList.replaceChildren(...children);
+    libraryList.hidden = !videos.length;
+    get('studyLibraryEmpty').hidden = Boolean(videos.length);
+    get('studyLibraryCount').textContent = videos.length ? `（${videos.length}本）` : '';
+    get('studyVideoFile').disabled = busy || !storageReady;
+    get('studySubtitleFile').disabled = busy || !activeId;
+    get('studyClear').disabled = busy;
+  }
+
+  async function updateLibrary(action) {
+    if (busy || !storageReady) return;
+    busy = true;
+    const focusedId = document.activeElement?.dataset?.videoId;
+    renderLibrary(); libraryStatus('');
+    try { await action(); } catch (error) { storageError(error); }
+    finally {
+      busy = false;
+      renderLibrary();
+      if (focusedId) [...libraryList.querySelectorAll('button')].find(button => button.dataset.videoId === focusedId)?.focus();
+    }
+  }
   const formatTime = seconds => {
     const total = Math.max(0, Math.floor(seconds));
     return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
@@ -74,7 +150,8 @@
     get('studyVideoEmpty').hidden = Boolean(sourceUrl);
     video.hidden = !sourceUrl;
     get('studyControls').hidden = !sourceUrl;
-    get('studyClear').hidden = !sourceUrl && !cues.length;
+    get('studyClear').hidden = !activeId;
+    get('studySubtitleAction').hidden = !activeId;
     for (const button of list.querySelectorAll('[data-action=play],[data-action=repeat]')) button.disabled = !sourceUrl;
   }
 
@@ -93,11 +170,11 @@
   }
 
   function saveProgress(force = false) {
-    if (!sourceUrl || !Number.isFinite(video.duration)) return;
+    if (!activeId || restoring || !sourceUrl || !Number.isFinite(video.duration)) return;
     const now = Date.now();
     if (!force && now - lastSavedAt < 2500) return;
     lastSavedAt = now;
-    persist([['progress', { name: mediaName, time: video.currentTime, rate: video.playbackRate, start, end }]]).catch(() => {});
+    return persist([[lessonKey(activeId, 'progress'), { time: video.currentTime, rate: video.playbackRate, start, end }]]).catch(() => {});
   }
 
   function seek(time) {
@@ -150,6 +227,7 @@
     if (sourceUrl) URL.revokeObjectURL(sourceUrl);
     sourceUrl = file ? URL.createObjectURL(file) : '';
     mediaName = file?.name || '';
+    restoring = Boolean(file); lastSavedAt = 0;
     start = progress?.start ?? null; end = progress?.end ?? null; looping = false; internalSeek = null;
     get('studyRate').value = String(progress?.rate ?? 1);
     if (!get('studyRate').value) get('studyRate').value = '1';
@@ -160,6 +238,7 @@
         if (sourceUrl !== url) return;
         video.playbackRate = Number(get('studyRate').value);
         if (progress?.time > 0) seek(Math.min(progress.time, Math.max(0, duration() - 0.05)));
+        restoring = false;
         trackCue(); updateLoop();
       }, { once: true });
       video.src = url;
@@ -191,8 +270,24 @@
       message.textContent = '時刻付き字幕（VTT / SRT）を選んでください。'; fragment.append(message);
     }
     list.replaceChildren(fragment);
+    list.scrollTop = 0;
     get('studyCueCount').textContent = cues.length ? `${cues.length}区間` : '';
     updateFileState(); showLessonStatus(); trackCue();
+  }
+
+  async function openRegisteredVideo(id) {
+    if (id === activeId) return;
+    if (activeId) {
+      video.pause();
+      await saveProgress(true);
+    }
+    const [file, transcript, progress] = await Promise.all(['media', 'transcript', 'progress']
+      .map(part => stored(lessonKey(id, part))));
+    if (!file) throw new Error('Missing video file');
+    await persist([['active', id]]);
+    activeId = id;
+    setMedia(file, progress);
+    setTranscript(transcript?.entries ?? [], transcript?.name);
   }
 
   function setSelection(value) {
@@ -257,35 +352,64 @@
     seek(looping ? start : cue.start); updateLoop(); playVideo();
   });
 
-  get('studyVideoFile').addEventListener('change', async event => {
-    const file = event.target.files[0]; event.target.value = '';
-    if (!file) return;
-    changedMedia = true;
-    const replaceTranscript = Boolean(mediaName && mediaName !== file.name);
-    setMedia(file);
-    if (replaceTranscript) { changedTranscript = true; setTranscript([]); }
-    const entries = [['media', file], ['progress', null]];
-    if (replaceTranscript) entries.push(['transcript', null]);
-    try { await persist(entries); } catch { storageError(); }
+  libraryList.addEventListener('click', event => {
+    const id = event.target.closest('button[data-video-id]')?.dataset.videoId;
+    if (id && id !== activeId) updateLibrary(() => openRegisteredVideo(id));
   });
 
-  get('studySubtitleFile').addEventListener('change', async event => {
+  get('studyVideoFile').addEventListener('change', event => {
+    const files = [...event.target.files]; event.target.value = '';
+    if (!files.length) return;
+    updateLibrary(async () => {
+      let firstId = '';
+      for (const file of files) {
+        if (!file.size || (!file.type.startsWith('video/') && !/\.(mp4|webm|m4v|mov|ogv)$/i.test(file.name))) continue;
+        let record = videos.find(item => item.name === file.name && item.size === file.size && item.modified === file.lastModified);
+        if (!record) {
+          record = videoRecord(file);
+          const entries = [[lessonKey(record.id, 'media'), file]];
+          if (!videos.length) {
+            const unattached = await stored('transcript');
+            if (unattached) entries.push([lessonKey(record.id, 'transcript'), unattached], ['transcript', null]);
+          }
+          await persist(entries, {record});
+          videos.unshift(record);
+        }
+        firstId ||= record.id;
+      }
+      if (firstId) await openRegisteredVideo(firstId);
+      else libraryStatus('MP4などの動画ファイルを選んでください。');
+    });
+  });
+
+  get('studySubtitleFile').addEventListener('change', event => {
     const file = event.target.files[0]; event.target.value = '';
-    if (!file) return;
-    changedTranscript = true;
-    try {
-      if (file.size > 2 * 1024 * 1024) throw new Error('too large');
-      const entries = readCues(await file.text());
-      if (!entries.length) throw new Error('no cues');
+    if (!file || !activeId) return;
+    updateLibrary(async () => {
+      const entries = file.size <= 2 * 1024 * 1024 ? readCues(await file.text()) : [];
+      if (!entries.length) {
+        status('字幕を読み込めませんでした。時刻が付いたUTF-8のVTTまたはSRTを選んでください。');
+        return;
+      }
+      await persist([[lessonKey(activeId, 'transcript'), {entries, name: file.name}]]);
       setTranscript(entries, file.name);
-      try { await persist([['transcript', { entries, name: file.name }]]); } catch { storageError(); }
-    } catch { status('字幕を読み込めませんでした。時刻が付いたUTF-8のVTTまたはSRTを選んでください。'); }
+    });
   });
 
-  get('studyClear').addEventListener('click', async () => {
-    if (!window.confirm('この端末に保存した動画・字幕・再生位置を取り除きますか？ 元のファイルは削除されません。')) return;
-    changedMedia = true; changedTranscript = true; setMedia(null); setTranscript([]);
-    try { await persist([['media', null], ['transcript', null], ['progress', null]]); } catch { storageError(); }
+  get('studyClear').addEventListener('click', () => {
+    if (!activeId || !window.confirm(`「${mediaName}」をこの端末の教材一覧から外しますか？ 元のファイルは削除されません。`)) return;
+    updateLibrary(async () => {
+      const id = activeId;
+      activeId = '';
+      video.pause();
+      try {
+        const entries = ['media', 'transcript', 'progress'].map(part => [lessonKey(id, part), null]);
+        await persist([...entries, ['active', null]], {remove: id});
+      } catch (error) { activeId = id; throw error; }
+      videos = videos.filter(item => item.id !== id);
+      setMedia(null); setTranscript([]);
+      if (videos.length) await openRegisteredVideo(videos[0].id);
+    });
   });
 
   get('studyRate').addEventListener('change', event => { video.playbackRate = Number(event.target.value); saveProgress(true); });
@@ -333,8 +457,14 @@
     dialog.close(); document.dispatchEvent(new Event('study-open-listening-quiz'));
   });
 
-  Promise.all(['media', 'transcript', 'progress'].map(stored)).then(([media, transcript, progress]) => {
-    if (media && !changedMedia) setMedia(media, progress?.name === media.name ? progress : null);
-    if (transcript && !changedTranscript) setTranscript(transcript.entries, transcript.name);
-  }).catch(() => {});
+  Promise.all([stored(null, 'videos'), stored('active')]).then(async ([records, previousId]) => {
+    storageReady = true;
+    videos = records.sort((a, b) => b.added - a.added);
+    libraryStatus('');
+    const initial = videos.find(record => record.id === previousId) || videos[0];
+    if (initial) await openRegisteredVideo(initial.id);
+  }).catch(storageError).finally(() => {
+    busy = false;
+    renderLibrary();
+  });
 })();

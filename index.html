@@ -8,9 +8,9 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/app-icon-192.png">
-  <link rel="stylesheet" href="assets/video-study.css">
+  <link rel="stylesheet" href="assets/video-study.css?v=library">
   <script src="pwa.js" defer></script>
-  <script src="assets/video-study.js" defer></script>
+  <script src="assets/video-study.js?v=library" defer></script>
   <style>
     :root{
       color-scheme:light;
@@ -172,11 +172,19 @@
 
       <section id="videoStudy" class="page" aria-labelledby="videoStudyTitle">
         <div class="page-head"><h1 id="videoStudyTitle">動画リスニング</h1></div>
+        <section class="video-study-library" aria-labelledby="studyLibraryTitle">
+          <div class="video-study-toolbar">
+            <h2 id="studyLibraryTitle">登録済み動画 <span id="studyLibraryCount" class="hint"></span></h2>
+            <label class="video-study-file">動画を追加<input id="studyVideoFile" type="file" accept="video/*,.mp4,.webm,.m4v,.mov" multiple disabled></label>
+          </div>
+          <ul id="studyLibraryList" class="video-study-library-list" aria-label="動画一覧" hidden></ul>
+          <p id="studyLibraryEmpty" class="hint video-study-message">端末の動画を追加できます。</p>
+          <p id="studyLibraryStatus" class="hint video-study-message" role="status"></p>
+        </section>
         <div class="video-study-grid">
           <div class="video-study-player">
             <div class="row video-study-files">
-              <label class="video-study-file">動画を選ぶ<input id="studyVideoFile" type="file" accept="video/*,.mp4,.webm,.m4v,.mov"></label>
-              <label class="video-study-file">字幕を選ぶ<input id="studySubtitleFile" type="file" accept=".vtt,.srt,text/vtt"></label>
+              <label class="video-study-file" id="studySubtitleAction" hidden>字幕を選ぶ<input id="studySubtitleFile" type="file" accept=".vtt,.srt,text/vtt" disabled></label>
               <button class="ghost" id="studyClear" type="button" hidden>教材を外す</button>
             </div>
             <div id="studyVideoEmpty" class="video-study-empty">動画が選択されていません</div>
