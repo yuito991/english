@@ -356,7 +356,7 @@
   <script src="assets/job-australia-listening.js"></script>
   <script src="assets/imagery-recall-cards.js?v=reactions"></script>
   <script src="assets/listening-recall-cards.js"></script>
-  <script src="assets/weekly-review-2026-12-07.js"></script>
+  <script src="assets/weekly-review-2026-12-07.js?v=elevenlabs"></script>
   <script>
   (()=>{
     'use strict';
@@ -2100,16 +2100,39 @@ london|ロンドン（地名）
       }
       return changed;
     }
+    function updateSavedWeeklyReview(row,lesson,entries,formatted,scope){
+      if(!row||row.deleted_at)return false;
+      const data=parseTranscriptRow(row),previous=lesson.previousEntries;
+      const original=data.entries.length===previous.length&&data.entries.every(({en,ja},i)=>en===previous[i][0]&&ja===previous[i][1]);
+      if(original){
+        Object.assign(row,{en:JSON.stringify({...data,raw:formatted,formatted,entries}),updated_at:nowIso(),dirty:true});
+      }else if(data.entries.length!==entries.length||!data.entries.every((entry,i)=>transcriptEntryKey(entry)===transcriptEntryKey(entries[i])))return false;
+      // A synced transcript can arrive before its notes. Keep each answer's original note ID.
+      let changed=original;
+      for(const entry of lesson.entries){
+        const note=customItems.find(item=>item.id===`${lesson.id}-memo-${entry.memoNumber}-${scope}`);
+        if(!note||note.deleted_at)continue;
+        const memo=parseNoteRow(note),[en,ja]=previous[entry.memoNumber-1];
+        if(memo.podcastId!==row.id||memo.sourceText!==en||memo.translation!==ja)continue;
+        if(memo.title===en)memo.title=entry.e;
+        memo.sourceText=entry.e;
+        memo.translation=entry.j;
+        Object.assign(note,{en:JSON.stringify(memo),updated_at:nowIso(),dirty:true});
+        changed=true;
+      }
+      return changed;
+    }
     function seedBuiltinPodcastPacks(){
       const existingIds=new Set(customItems.map(x=>x.id)),scope=stableScopeSuffix(),updatedAt='2026-09-19T00:00:00.000Z';let changed=false;
       BUILTIN_PODCAST_PACKS.forEach((pack,packIndex)=>{
         const sourceEntries=pack.entries||parseBuiltinPodcastSource(pack.source),podcastId=`${pack.id}-${scope}`,entries=sourceEntries.map(({n,e,j})=>({number:n,en:e,ja:j})),formatted=formatTranscriptEntries(entries);
         if(pack.id===KEVIN_PODCAST_ID&&fillKevinTranslations(customItems.find(row=>row.id===podcastId),entries))changed=true;
         if(pack===IDIOM_LESSON&&updateSavedIdiomLesson(customItems.find(row=>row.id===podcastId),pack))changed=true;
+        if(pack===WEEKLY_REVIEW_LESSON&&pack.previousEntries&&updateSavedWeeklyReview(customItems.find(row=>row.id===podcastId),pack,entries,formatted,scope))changed=true;
         const transcriptRow={id:podcastId,kind:'quiz',ja:META_TRANSCRIPT_MARKER,en:JSON.stringify({title:pack.title,raw:formatted,formatted,entries,addedAt:builtinPodcastDates[pack.id]||pack.publishedAt||nowIso()}),prompt:pack.title,answer:'transcript',choices:[],position:400000+packIndex,updated_at:updatedAt,dirty:true};
         if(!existingIds.has(transcriptRow.id)){customItems.push(normalizeItem(transcriptRow));existingIds.add(transcriptRow.id);changed=true}
         sourceEntries.forEach((entry,index)=>{
-          const id=`${pack.id}-memo-${entry.n}-${scope}`;
+          const id=`${pack.id}-memo-${entry.memoNumber??entry.n}-${scope}`;
           if(existingIds.has(id))return;
           const noteData={title:entry.e,sourceText:entry.e,translation:entry.j,body:podcastMemoText(entry),links:[],podcastId,templateVersion:PODCAST_MEMO_TEMPLATE_VERSION};
           const row={id,kind:'quiz',ja:META_NOTE_MARKER,en:JSON.stringify(noteData),prompt:pack.title,answer:'Podcastメモ',choices:[],position:400001+index,updated_at:updatedAt,dirty:true};
