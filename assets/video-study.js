@@ -13,6 +13,8 @@
   let selected = null, aiContext = '', transcriptName = '', lastSavedAt = 0;
   let videos = [], activeId = '', busy = true, storageReady = false, restoring = false;
   const syncToggle = get('studySync');
+  const reviewFilter = get('studyReviewOnly');
+  let reviews = new Map(), reviewOnly = false;
   let syncSession = null;
 
   const lessonKey = (id, part) => [id, part];
@@ -184,7 +186,8 @@
     const derive = label => digest(new TextEncoder().encode(label + ':' + scope + ':' + hashes));
     const id = 'vtt-' + hex(await derive('video-id-v1'));
     const key = await crypto.subtle.importKey('raw', await derive('subtitle-key-v1'), 'AES-GCM', false, ['encrypt','decrypt']);
-    return {id, key};
+    const reviewId = 'vtt-' + hex(await derive('video-review-v1'));
+    return {id, key, reviewId};
   }
 
   async function encodeSubtitle(key, entries) {
@@ -196,10 +199,14 @@
     return btoa(bytes);
   }
 
-  async function decodeSubtitle(key, value) {
+  async function decryptData(key, value) {
     const bytes = Uint8Array.from(atob(value), ch => ch.charCodeAt(0));
     const data = await crypto.subtle.decrypt({name:'AES-GCM', iv:bytes.slice(0,12)}, key, bytes.subarray(12));
-    const entries = JSON.parse(new TextDecoder().decode(data));
+    return JSON.parse(new TextDecoder().decode(data));
+  }
+
+  async function decodeSubtitle(key, value) {
+    const entries = await decryptData(key, value);
     if (!Array.isArray(entries) || !entries.length || !entries.every(({start,end,text},i) =>
       Number.isFinite(start) && Number.isFinite(end) && start >= 0 && end > start &&
       (!i || entries[i-1].start <= start) && typeof text === 'string' && text.trim())) throw Error('Invalid captions');
@@ -210,6 +217,7 @@
     syncSession = null;
     syncToggle.checked = false;
     syncStatus();
+    reviewStatus('');
   }
 
   async function startSync(id, file, saved) {
@@ -231,6 +239,7 @@
       if (session !== syncSession) return;
       Object.assign(session, keys, {state, running:false});
       syncSubtitle();
+      syncReviews();
     } catch {
       if (session === syncSession) { resetSync(); syncStatus('動画を照合できません。字幕はこの端末で使えます。'); }
     }
@@ -297,11 +306,106 @@
   get('studyUseLocal').addEventListener('click', () => syncSubtitle('local'));
   get('studyUseRemote').addEventListener('click', () => syncSubtitle('remote'));
   const refreshSubtitle = () => {
-    if (!busy && !document.hidden && get('videoStudy').classList.contains('active')) syncSubtitle();
+    if (!busy && !document.hidden && get('videoStudy').classList.contains('active')) {
+      syncSubtitle();
+      syncReviews();
+    }
   };
   setInterval(refreshSubtitle,10000);
   window.addEventListener('online', refreshSubtitle);
   document.addEventListener('visibilitychange',refreshSubtitle);
+
+  // Use the time range, not the row number, so corrected text keeps its check.
+  const reviewKey = cue => Math.round(cue.start * 1000) + ':' + Math.round(cue.end * 1000);
+  function reviewStatus(text) {
+    const message = get('studyReviewStatus');
+    message.textContent = text;
+    message.hidden = !text;
+  }
+
+  function renderReviews() {
+    const count = cues.reduce((n,cue) => n + (reviews.get(reviewKey(cue)) > 0 ? 1 : 0), 0);
+    if (!count) reviewOnly = false;
+    reviewFilter.hidden = !cues.length;
+    reviewFilter.disabled = !count;
+    reviewFilter.textContent = '要復習のみ（' + count + '）';
+    reviewFilter.setAttribute('aria-pressed', String(reviewOnly));
+    cues.forEach((cue,i) => {
+      const row = list.children[i];
+      const checked = reviews.get(reviewKey(cue)) > 0;
+      row.querySelector('input').checked = checked;
+      row.classList.toggle('is-review', checked);
+      row.hidden = reviewOnly && !checked;
+    });
+  }
+
+  reviewFilter.addEventListener('click', () => {
+    reviewOnly = !reviewOnly;
+    renderReviews();
+    const row = list.children[activeCue];
+    list.scrollTop = row && !row.hidden ? row.offsetTop : 0;
+  });
+
+  const saveReviews = () => persist([[lessonKey(activeId,'reviews'), reviews]]);
+  list.addEventListener('change', async event => {
+    if (!activeId || !event.target.matches('.video-study-review input')) return;
+    const cue = cues[Number(event.target.closest('[data-cue]').dataset.cue)];
+    const key = reviewKey(cue);
+    // Negative timestamps retain unchecks when another device was offline.
+    const stamp = Math.max(Date.now(), Math.abs(reviews.get(key) || 0) + 1);
+    reviews.set(key, event.target.checked ? stamp : -stamp);
+    renderReviews();
+    const id = activeId;
+    try {
+      await saveReviews();
+      if (activeId === id) syncReviews(true);
+    } catch (error) { storageError(error); }
+  });
+
+  // Keep marks separate from subtitles: checking a line must never replace the transcript.
+  async function syncReviews(changed = false) {
+    const session = syncSession;
+    if (!session?.reviewId) return;
+    if (changed) session.reviewPending = true;
+    if (session.reviewBusy) return;
+    const {cloud, videoId, reviewId, key} = session;
+    const current = () => session === syncSession && activeId === videoId && cloud.current();
+    if (!current()) return;
+    session.reviewBusy = true;
+    session.reviewPending = false;
+    try {
+      const remote = await cloud.read(reviewId, changed ? null : session.reviewVersion);
+      if (!current() || (!remote && !changed && session.reviewVersion)) return;
+      const incoming = new Map(remote ? await decryptData(key,remote.en) : []);
+      if (!current()) return;
+      let updated = false;
+      for (const [range,stamp] of incoming) {
+        if (!Number.isSafeInteger(stamp) || !/^\d+:\d+$/.test(range)) throw Error('Invalid review');
+        const local = reviews.get(range) || 0;
+        if (Math.abs(stamp) > Math.abs(local) || (stamp > 0 && stamp === -local)) {
+          reviews.set(range,stamp);
+          updated = true;
+        }
+      }
+      if (updated) {
+        renderReviews();
+        await saveReviews();
+        if (!current()) return;
+      }
+      if ([...reviews].some(([range,stamp]) => incoming.get(range) !== stamp)) {
+        const encrypted = await encodeSubtitle(key,[...reviews]);
+        if (!current()) return;
+        session.reviewVersion = await cloud.write(reviewId,encrypted,remote?.updated_at);
+      } else session.reviewVersion = remote?.updated_at;
+      if (current()) reviewStatus('');
+    } catch {
+      session.reviewVersion = null;
+      if (current()) reviewStatus('要復習のチェックは端末に保存中です。同期を再試行します。');
+    } finally {
+      session.reviewBusy = false;
+      if (current() && session.reviewPending) syncReviews(true);
+    }
+  }
 
   function updateLoop() {
     get('studyLoopRange').textContent = start == null && end == null ? '区間未設定'
@@ -349,7 +453,7 @@
     const row = list.children[index];
     if (!row) return;
     row.setAttribute('aria-current', 'true');
-    if (!get('studyFollow').checked || selected || dialog.open) return;
+    if (row.hidden || !get('studyFollow').checked || selected || dialog.open) return;
     if (row.offsetTop < list.scrollTop || row.offsetTop + row.offsetHeight > list.scrollTop + list.clientHeight) {
       list.scrollTop = row.offsetTop;
     }
@@ -406,6 +510,10 @@
         button.setAttribute('aria-label', `${formatTime(cue.start)} ${label}`);
         actions.append(button);
       }
+      const label = document.createElement('label'); label.className = 'video-study-review';
+      const mark = document.createElement('input'); mark.type = 'checkbox';
+      mark.setAttribute('aria-label', `${formatTime(cue.start)} 要復習`);
+      label.append(mark,'要復習'); actions.append(label);
       const text = document.createElement('p'); text.lang = 'en'; text.textContent = cue.text;
       row.append(actions, text); fragment.append(row);
     });
@@ -414,6 +522,7 @@
       message.textContent = '時刻付き字幕（VTT / SRT）を選んでください。'; fragment.append(message);
     }
     list.replaceChildren(fragment);
+    renderReviews();
     list.scrollTop = 0;
     get('studyCueCount').textContent = cues.length ? `${cues.length}区間` : '';
     updateFileState(); showLessonStatus(); trackCue();
@@ -425,12 +534,14 @@
       video.pause();
       await saveProgress(true);
     }
-    const [file, transcript, progress, sync] = await Promise.all(['media', 'transcript', 'progress', 'sync']
+    const [file, transcript, progress, sync, marks] = await Promise.all(['media', 'transcript', 'progress', 'sync', 'reviews']
       .map(part => stored(lessonKey(id, part))));
     if (!file) throw new Error('Missing video file');
     resetSync();
     await persist([['active', id]]);
     activeId = id;
+    reviews = marks ?? new Map();
+    reviewOnly = false;
     setMedia(file, progress);
     setTranscript(transcript?.entries ?? [], transcript?.name);
     if (sync) startSync(id,file,sync);
@@ -463,6 +574,7 @@
     const lastIndex = Number(last.closest('[data-cue]').dataset.cue);
     const parts = [];
     for (let index = firstIndex; index <= lastIndex; index++) {
+      if (list.children[index].hidden) continue;
       // Restrict the selection to subtitle text so adjacent timestamps and controls are not copied.
       const textRange = document.createRange();
       textRange.selectNodeContents(list.children[index].querySelector('p'));
@@ -578,7 +690,7 @@
       activeId = '';
       video.pause();
       try {
-        const entries = ['media', 'transcript', 'progress', 'sync'].map(part => [lessonKey(id, part), null]);
+        const entries = ['media', 'transcript', 'progress', 'sync', 'reviews'].map(part => [lessonKey(id, part), null]);
         await persist([...entries, ['active', null]], {remove: id});
       } catch (error) { activeId = id; throw error; }
       videos = videos.filter(item => item.id !== id);

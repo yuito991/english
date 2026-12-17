@@ -8,9 +8,9 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/app-icon-192.png">
-  <link rel="stylesheet" href="assets/video-study.css?v=selection">
+  <link rel="stylesheet" href="assets/video-study.css?v=review">
   <script src="pwa.js" defer></script>
-  <script src="assets/video-study.js?v=captions" defer></script>
+  <script src="assets/video-study.js?v=review" defer></script>
   <style>
     :root{
       color-scheme:light;
@@ -226,6 +226,7 @@
           <section class="video-study-transcript" aria-labelledby="studyTranscriptTitle">
             <div class="video-study-toolbar">
               <h2 id="studyTranscriptTitle">スクリプト <span id="studyCueCount" class="hint"></span></h2>
+              <button type="button" id="studyReviewOnly" class="ghost" aria-pressed="false" aria-controls="studyCues" hidden>要復習のみ（0）</button>
               <label class="toggle"><input id="studyFollow" type="checkbox" checked> 再生位置に追従</label>
             </div>
             <div class="video-study-selection">
@@ -236,6 +237,7 @@
               </div>
             </div>
             <div id="studyCues" class="video-study-cues"><p class="empty-state">時刻付き字幕（VTT / SRT）を選んでください。</p></div>
+            <p id="studyReviewStatus" class="hint video-study-message" role="status" hidden></p>
           </section>
         </div>
         <dialog id="studyAiDialog" class="quiz-edit-dialog" aria-labelledby="studyAiTitle">
