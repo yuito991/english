@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/app-icon-192.png">
   <link rel="stylesheet" href="assets/video-study.css?v=selection">
   <script src="pwa.js" defer></script>
-  <script src="assets/video-study.js?v=selection" defer></script>
+  <script src="assets/video-study.js?v=captions" defer></script>
   <style>
     :root{
       color-scheme:light;
@@ -199,7 +199,13 @@
           <div class="video-study-player">
             <div class="row video-study-files">
               <label class="video-study-file" id="studySubtitleAction" hidden>字幕を選ぶ<input id="studySubtitleFile" type="file" accept=".vtt,.srt,text/vtt" disabled></label>
+              <label class="toggle" id="studySyncAction" hidden><input type="checkbox" id="studySync">字幕を同期</label>
               <button class="ghost" id="studyClear" type="button" hidden>教材を外す</button>
+            </div>
+            <div id="studySyncStatus" class="hint video-study-message" role="status" hidden></div>
+            <div class="row video-study-files" id="studySyncConflict" hidden>
+              <button type="button" class="secondary" id="studyUseLocal">この端末の字幕を使う</button>
+              <button type="button" class="ghost" id="studyUseRemote">同期先の字幕を使う</button>
             </div>
             <div id="studyVideoEmpty" class="video-study-empty">動画が選択されていません</div>
             <video id="studyVideo" controls playsinline preload="metadata" hidden></video>
@@ -2239,6 +2245,29 @@ london|ロンドン（地名）
 
     function supabaseEndpoint(query=''){return `${syncConfig.supabaseUrl.replace(/\/$/,'')}/rest/v1/osaru_items${query}`}
     function supabaseHeaders(extra={}){return {apikey:syncConfig.supabaseAnonKey,Authorization:`Bearer ${syncConfig.supabaseAnonKey}`,'Content-Type':'application/json',...extra}}
+    // Caption records use an isolated namespace so they never enter the quiz or its sync queue.
+    window.studySubtitleCloud=()=>{
+      if(!isSupabaseConfigured())return null;
+      const config=syncConfig;
+      const filter=id=>`?id=eq.${id}&sync_key=eq.${id}`;
+      return {
+        scope:JSON.stringify([config.supabaseUrl.replace(/\/$/,''),config.syncKey]),
+        current:()=>config===syncConfig,
+        async read(id,knownVersion){
+          if(config!==syncConfig)throw Error('Settings changed');
+          const changed=knownVersion?'&updated_at=neq.'+encodeURIComponent(knownVersion):'';
+          return (await supabaseRequest(filter(id)+'&select=en,updated_at'+changed))[0];
+        },
+        async write(id,en,version){
+          if(config!==syncConfig)throw Error('Settings changed');
+          const path=version?filter(id)+'&updated_at=eq.'+encodeURIComponent(version):'';
+          const row={id,sync_key:id,kind:'quiz',ja:'__PRIVATE_CAPTION_V1__',en,updated_at:nowIso()};
+          const result=await supabaseRequest(path,{method:version?'PATCH':'POST',headers:{Prefer:'return=representation'},body:JSON.stringify(row)});
+          if(!result.length)throw Error('Caption changed');
+          return result[0].updated_at;
+        },
+      };
+    };
     async function supabaseRequest(path,options={}){const r=await fetch(supabaseEndpoint(path),{...options,headers:supabaseHeaders(options.headers||{})});if(!r.ok)throw new Error(await r.text()||`Supabase error ${r.status}`);if(r.status===204)return[];return r.json()}
     function mergeRemoteItems(remoteItems){const byId=new Map(customItems.map(x=>[x.id,x]));remoteItems.map(normalizeItem).forEach(remote=>{const local=byId.get(remote.id);if(!local){byId.set(remote.id,{...remote,dirty:false});return}const lt=new Date(local.updated_at||0).getTime(),rt=new Date(remote.updated_at||0).getTime();if(!local.dirty||rt>=lt)byId.set(remote.id,{...remote,dirty:false})});customItems=[...byId.values()].map(normalizeItem);saveLocalItems()}
     async function pushDirtyItems(){const dirty=customItems.filter(x=>x.dirty);if(!dirty.length)return;const rows=dirty.map(x=>({id:x.id,sync_key:syncConfig.syncKey,kind:x.kind,ja:x.ja,en:x.en,prompt:x.prompt,answer:x.answer,choices:x.choices,tags:x.tags||[],excluded:x.excluded,mastered:x.mastered,position:x.position,updated_at:x.updated_at,deleted_at:x.deleted_at}));await supabaseRequest('?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=representation'},body:JSON.stringify(rows)});const ids=new Set(dirty.map(x=>x.id));customItems=customItems.map(x=>ids.has(x.id)?{...x,dirty:false}:x);saveLocalItems()}

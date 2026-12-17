@@ -12,6 +12,8 @@
   let start = null, end = null, looping = false, frame = 0, internalSeek = null;
   let selected = null, aiContext = '', transcriptName = '', lastSavedAt = 0;
   let videos = [], activeId = '', busy = true, storageReady = false, restoring = false;
+  const syncToggle = get('studySync');
+  let syncSession = null;
 
   const lessonKey = (id, part) => [id, part];
   const videoRecord = (file, id = crypto.randomUUID()) => ({
@@ -108,6 +110,8 @@
     get('studyLibraryCount').textContent = videos.length ? `（${videos.length}本）` : '';
     get('studyVideoFile').disabled = busy || !storageReady;
     get('studySubtitleFile').disabled = busy || !activeId;
+    get('studySyncAction').hidden = !activeId;
+    syncToggle.disabled = busy || !activeId;
     get('studyClear').disabled = busy;
   }
 
@@ -161,6 +165,143 @@
   function showLessonStatus() {
     status([mediaName, transcriptName && `${transcriptName}（${cues.length}区間）`].filter(Boolean).join(' / '));
   }
+
+  function syncStatus(text = '', conflict = false) {
+    get('studySyncStatus').textContent = text;
+    get('studySyncStatus').hidden = !text;
+    get('studySyncConflict').hidden = !conflict;
+  }
+
+  // Hash in chunks to bound memory on mobile. Neither the video nor its digest leaves the device.
+  async function captionKeys(file, scope) {
+    const digest = data => crypto.subtle.digest('SHA-256', data);
+    const hex = bytes => Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
+    const chunk = 4 * 1024 * 1024;
+    let hashes = '';
+    for (let pos = 0; pos < file.size; pos += chunk) {
+      hashes += hex(await digest(await file.slice(pos, pos + chunk).arrayBuffer()));
+    }
+    const derive = label => digest(new TextEncoder().encode(label + ':' + scope + ':' + hashes));
+    const id = 'vtt-' + hex(await derive('video-id-v1'));
+    const key = await crypto.subtle.importKey('raw', await derive('subtitle-key-v1'), 'AES-GCM', false, ['encrypt','decrypt']);
+    return {id, key};
+  }
+
+  async function encodeSubtitle(key, entries) {
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const data = new TextEncoder().encode(JSON.stringify(entries));
+    const cipher = new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM', iv}, key, data));
+    let bytes = String.fromCharCode(...iv);
+    for (let i = 0; i < cipher.length; i += 8192) bytes += String.fromCharCode(...cipher.subarray(i, i + 8192));
+    return btoa(bytes);
+  }
+
+  async function decodeSubtitle(key, value) {
+    const bytes = Uint8Array.from(atob(value), ch => ch.charCodeAt(0));
+    const data = await crypto.subtle.decrypt({name:'AES-GCM', iv:bytes.slice(0,12)}, key, bytes.subarray(12));
+    const entries = JSON.parse(new TextDecoder().decode(data));
+    if (!Array.isArray(entries) || !entries.length || !entries.every(({start,end,text},i) =>
+      Number.isFinite(start) && Number.isFinite(end) && start >= 0 && end > start &&
+      (!i || entries[i-1].start <= start) && typeof text === 'string' && text.trim())) throw Error('Invalid captions');
+    return entries;
+  }
+
+  function resetSync() {
+    syncSession = null;
+    syncToggle.checked = false;
+    syncStatus();
+  }
+
+  async function startSync(id, file, saved) {
+    const cloud = window.studySubtitleCloud();
+    if (!cloud) {
+      resetSync();
+      syncStatus('「同期・設定」でSupabaseを設定すると字幕を同期できます。');
+      return;
+    }
+    const session = syncSession = {cloud, videoId:id, running:true};
+    syncToggle.checked = true;
+    syncStatus('動画を照合中…');
+    try {
+      const keys = await captionKeys(file, cloud.scope);
+      if (session !== syncSession || !cloud.current() || activeId !== id) return;
+      if (saved && saved.id !== keys.id) { resetSync(); return; }
+      const state = saved || {id:keys.id, dirty:Boolean(cues.length)};
+      if (!saved) await persist([[lessonKey(id,'sync'),state]]);
+      if (session !== syncSession) return;
+      Object.assign(session, keys, {state, running:false});
+      syncSubtitle();
+    } catch {
+      if (session === syncSession) { resetSync(); syncStatus('動画を照合できません。字幕はこの端末で使えます。'); }
+    }
+  }
+
+  async function syncSubtitle(choice = '') {
+    const session = syncSession;
+    if (!session || session.running || (session.conflict && !choice)) return;
+    const {cloud, videoId, id, key, state} = session;
+    const current = () => session === syncSession && activeId === videoId && cloud.current();
+    if (!current()) { resetSync(); return; }
+    session.running = true;
+    try {
+      const knownVersion = !state.dirty && cues.length ? state.version : null;
+      const remote = await cloud.read(id,knownVersion);
+      if (!current()) return;
+      if (!remote && knownVersion) { syncStatus('字幕を同期済み'); return; }
+      if (!remote && !cues.length) { syncStatus('字幕待ち・どちらかの端末で字幕を選んでください。'); return; }
+      const next = {id, dirty:false, version:remote?.updated_at};
+      const writes = [[lessonKey(videoId,'sync'),next]];
+      let transcript;
+      if (remote && (remote.updated_at !== state.version || !cues.length)) {
+        const entries = await decodeSubtitle(key,remote.en);
+        if (!current()) return;
+        if (state.dirty && cues.length && JSON.stringify(entries) !== JSON.stringify(cues)) {
+          if (!choice || session.conflict !== remote.updated_at) {
+            session.conflict = remote.updated_at;
+            syncStatus('字幕の内容が異なります。両方の端末で使う字幕を選んでください。', true);
+            return;
+          }
+        }
+        if (choice !== 'local') {
+          transcript = {entries,name:'同期した字幕'};
+          writes.push([lessonKey(videoId,'transcript'),transcript]);
+        }
+      } else if (remote && !state.dirty) { syncStatus('字幕を同期済み'); return; }
+      if (!transcript) {
+        const encrypted = await encodeSubtitle(key,cues);
+        if (!current()) return;
+        next.version = await cloud.write(id,encrypted,remote?.updated_at);
+      }
+      if (!current()) return;
+      await persist(writes);
+      if (!current()) return;
+      session.state = next;
+      session.conflict = null;
+      if (transcript) setTranscript(transcript.entries,transcript.name);
+      syncStatus('字幕を同期済み');
+    } catch {
+      if (current()) {
+        session.conflict = null;
+        syncStatus('字幕は端末内に保存中です。同期を再試行します。');
+      }
+    } finally { session.running = false; }
+  }
+
+  syncToggle.addEventListener('change', () => updateLibrary(async () => {
+    if (syncToggle.checked) await startSync(activeId,await stored(lessonKey(activeId,'media')));
+    else {
+      resetSync();
+      await persist([[lessonKey(activeId,'sync'),null]]);
+    }
+  }));
+  get('studyUseLocal').addEventListener('click', () => syncSubtitle('local'));
+  get('studyUseRemote').addEventListener('click', () => syncSubtitle('remote'));
+  const refreshSubtitle = () => {
+    if (!busy && !document.hidden && get('videoStudy').classList.contains('active')) syncSubtitle();
+  };
+  setInterval(refreshSubtitle,10000);
+  window.addEventListener('online', refreshSubtitle);
+  document.addEventListener('visibilitychange',refreshSubtitle);
 
   function updateLoop() {
     get('studyLoopRange').textContent = start == null && end == null ? '区間未設定'
@@ -284,13 +425,15 @@
       video.pause();
       await saveProgress(true);
     }
-    const [file, transcript, progress] = await Promise.all(['media', 'transcript', 'progress']
+    const [file, transcript, progress, sync] = await Promise.all(['media', 'transcript', 'progress', 'sync']
       .map(part => stored(lessonKey(id, part))));
     if (!file) throw new Error('Missing video file');
+    resetSync();
     await persist([['active', id]]);
     activeId = id;
     setMedia(file, progress);
     setTranscript(transcript?.entries ?? [], transcript?.name);
+    if (sync) startSync(id,file,sync);
   }
 
   function setSelection(value) {
@@ -416,8 +559,14 @@
         status('字幕を読み込めませんでした。時刻が付いたUTF-8のVTTまたはSRTを選んでください。');
         return;
       }
-      await persist([[lessonKey(activeId, 'transcript'), {entries, name: file.name}]]);
+      const writes = [[lessonKey(activeId, 'transcript'), {entries, name: file.name}]];
+      const sync = await stored(lessonKey(activeId,'sync'));
+      if (sync) writes.push([lessonKey(activeId,'sync'),{...sync,dirty:true}]);
+      const enabled = syncToggle.checked;
+      resetSync();
+      await persist(writes);
       setTranscript(entries, file.name);
+      if (enabled) startSync(activeId,await stored(lessonKey(activeId,'media')),sync && {...sync,dirty:true});
     });
   });
 
@@ -425,10 +574,11 @@
     if (!activeId || !window.confirm(`「${mediaName}」をこの端末の教材一覧から外しますか？ 元のファイルは削除されません。`)) return;
     updateLibrary(async () => {
       const id = activeId;
+      resetSync();
       activeId = '';
       video.pause();
       try {
-        const entries = ['media', 'transcript', 'progress'].map(part => [lessonKey(id, part), null]);
+        const entries = ['media', 'transcript', 'progress', 'sync'].map(part => [lessonKey(id, part), null]);
         await persist([...entries, ['active', null]], {remove: id});
       } catch (error) { activeId = id; throw error; }
       videos = videos.filter(item => item.id !== id);
@@ -469,6 +619,7 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) saveProgress(true); });
   document.addEventListener('study-page-change', event => {
     if (event.detail !== 'videoStudy') { video.pause(); setSelection(null); }
+    else refreshSubtitle();
   });
 
   selectionButton.addEventListener('pointerdown', event => { if (selected) event.preventDefault(); });
